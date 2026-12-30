@@ -40,7 +40,7 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "이샹고뼈는 지금 어디서 볼 수 있나요?",
+          "name": "이샹고뼈는 지금 어느 박물관에서 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "벨기에 브뤼셀에 있는 벨기에 왕립 자연사박물관(Institute of Natural Sciences)에 소장·전시돼 있어요."
@@ -48,10 +48,18 @@
         },
         {
           "@type": "Question",
-          "name": "왜 뼈 끝에 석영 조각이 박혀 있었나요?",
+          "name": "왜 뼈 한쪽 끝에 석영 조각이 박혀 있었나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "단단한 석영으로 눈금을 새기거나 글·무늬를 그리는 도구로 함께 활용했을 것으로 보고 있어요."
+            "text": "단단하고 뾰족한 석영으로 뼈나 나무에 눈금을 새기거나 무늬를 그리는 도구로 함께 활용했을 것으로 보고 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이샹고뼈가 단순 낙서가 아니라고 보는 이유는?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "눈금이 세 줄로 나뉘어 있고 3↔6, 4↔8, 5↔10처럼 두 배씩 짝짓는 규칙과 소수(11·13·17·19) 묶음이 보여서예요!"
           }
         }
       ]
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,20 +121,28 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 인류 최초로 시간을 측정했던 이상고뼈는 무엇일까요?"></section>
       <!-- 2. Body 1 -->
-      <section class="slide" style="background-image:url('./slides/01_ishango.jpg')">
+      <section class="slide" style="background-image:url('./slides/01_ishango_real.jpg')">
         <div class="head"><span class="code">K2.12.2 · 01/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence"><em>약 2만 년 전</em> 콩고 에드워드호수 근처에서 발견된 <em>길이 10cm</em>의 작은 뼈 유물!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Ishango (Congo) · CC BY-SA 3.0</span></div>
+          <p class="sentence"><em>약 2만 년 전</em> 콩고 에드워드호수 근처에서 발굴된 <em>실물 이샹고뼈</em>! 길이 10cm의 작은 뼈 유물이에요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Ishango Bone · CC BY-SA 4.0</span></div>
         </div>
       </section>
       <!-- 3. Body 2 -->
@@ -140,11 +162,11 @@
         </div>
       </section>
       <!-- 5. Body 4 -->
-      <section class="slide" style="background-image:url('./slides/04_number_line.jpg')">
+      <section class="slide" style="background-image:url('./slides/04_moon_phases.jpg')">
         <div class="head"><span class="code">K2.12.2 · 04/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">한쪽 면엔 <em>3·6, 4·8, 5·10</em>처럼 정확히 두 배씩 짝지어진 신기한 눈금이 새겨져 있어요!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Number Line · CC BY-SA 3.0</span></div>
+          <p class="sentence">초승달→보름달→그믐달! 세 줄 눈금의 합을 <em>달의 위상 변화</em>와 연결해 초기 태음력으로 보기도 해요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Moon Phases · CC BY-SA 3.0</span></div>
         </div>
       </section>
       <!-- 6. Body 5 -->
@@ -156,23 +178,23 @@
         </div>
       </section>
       <!-- 7. Body 6 -->
-      <section class="slide" style="background-image:url('./slides/06_exhibition.jpg')">
+      <section class="slide" style="background-image:url('./slides/06_sundial.jpg')">
         <div class="head"><span class="code">K2.12.2 · 06/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">지금은 <em>벨기에 브뤼셀 자연사박물관</em>에 소중히 전시되어 전 세계 사람들을 만나죠.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Museum Exhibition · CC BY-SA 3.0</span></div>
+          <p class="sentence">달의 주기를 세던 뼈의 눈금은 훗날 <em>해시계·물시계</em>처럼 시간을 측정하는 다양한 도구로 이어졌죠.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Sundial · CC BY-SA 3.0</span></div>
         </div>
       </section>
       <!-- 8. Body 7 -->
-      <section class="slide" style="background-image:url('./slides/07_hourglass.jpg')">
+      <section class="slide" style="background-image:url('./slides/07_hourglass_real.jpg')">
         <div class="head"><span class="code">K2.12.2 · 07/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">눈금 몇 줄에 담긴 <em>인류의 호기심과 규칙성</em>이 오늘날 수학과 과학을 키웠답니다!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Hourglass · Public domain</span></div>
+          <p class="sentence">떨어지는 모래 한 알까지 — <em>규칙을 찾고 시간을 기록하려는 호기심</em>이 수학과 과학을 키웠답니다!</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Wooden Hourglass · CC BY-SA 3.0</span></div>
         </div>
       </section>
       <!-- 9. Outro -->
-      <section class="slide outro" style="background-image:url('./slides/01_ishango.jpg')">
+      <section class="slide outro" style="background-image:url('./slides/02_lake_edward.jpg')">
         <div>
           <div class="bar"></div>
           <h2 style="margin-top:16px">LASBOOK</h2>
@@ -188,25 +210,29 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>벨기에 왕립 자연사박물관 기준 이샹고뼈는 약 2만 년 전, 길이 10cm, 끝단에 석영 조각이 박힌 뼈예요.</li>
       <li>3↔6, 4↔8, 5↔10 같은 2배 패턴과 묶음 눈금이 보여 단순 낙서가 아닌 초기 수학 기록으로 주목받아요.</li>
       <li>일부 학자들은 달의 위상을 기록한 초기 달력, 또는 곱셈·진법의 싹으로 해석해요.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
-      <div class="faq-q">Q. 이샹고뼈는 지금 어디서 볼 수 있나요?</div>
+      <div class="faq-q">Q. 이샹고뼈는 지금 어느 박물관에서 볼 수 있나요?</div>
       <div class="faq-a">벨기에 브뤼셀에 있는 벨기에 왕립 자연사박물관(Institute of Natural Sciences)에 소장·전시돼 있어요.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Q. 왜 뼈 끝에 석영 조각이 박혀 있었나요?</div>
-      <div class="faq-a">단단한 석영으로 눈금을 새기거나 글·무늬를 그리는 도구로 함께 활용했을 것으로 보고 있어요.</div>
+      <div class="faq-q">Q. 왜 뼈 한쪽 끝에 석영 조각이 박혀 있었나요?</div>
+      <div class="faq-a">단단하고 뾰족한 석영으로 뼈나 나무에 눈금을 새기거나 무늬를 그리는 도구로 함께 활용했을 것으로 보고 있어요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 이샹고뼈가 단순 낙서가 아니라고 보는 이유는?</div>
+      <div class="faq-a">눈금이 세 줄로 나뉘어 있고 3↔6, 4↔8, 5↔10처럼 두 배씩 짝짓는 규칙과 소수(11·13·17·19) 묶음이 보여서예요!</div>
     </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://www.naturalsciences.be/en/museum/exhibitions-activities/exhibitions/250-years-of-natural-sciences/the-ishango-bone" target="_blank" rel="noopener">Institute of Natural Sciences — The Ishango Bone</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

@@ -108,116 +108,125 @@
   </style>
 </head>
 <body>
-  <div class="viewer">
+  <div class="topbar">
+    <a href="../../">← 전체 목록</a>
+    <span id="counter">1 / 9</span>
+  </div>
+  <div class="viewer" id="viewer">
     <div class="track" id="track">
-      <section class="slide cover" style="background-image:url('./cover.jpg')" aria-label="표지"></section>
-
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 지구는 어떻게 태어났을까요?"></section>
+      <!-- 2. Body 1 -->
       <section class="slide" style="background-image:url('./slides/01_earthrise.jpg')">
-        <div class="cap">
-          <div class="num">2 / 9</div>
-          <p>우리가 발 딛고 사는 지구는 약 <em>45억 년 전</em> 태양 주위에서 태어났어요.</p>
-          <div class="credit">아폴로 8호 어스라이즈 · NASA (Public domain)</div>
+        <div class="head"><span class="code">K2.1.4 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">우리가 발 딛고 사는 지구는 약 <em>45억 년 전</em> 태양 주위에서 태어났어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Apollo 8 Earthrise · NASA (PD)</span></div>
         </div>
       </section>
-
+      <!-- 3. Body 2 -->
       <section class="slide" style="background-image:url('./slides/02_ida.jpg')">
-        <div class="cap">
-          <div class="num">3 / 9</div>
-          <p>떠돌던 가스와 먼지, 작은 바위들이 <em>중력</em>으로 끌어당기며 점점 크게 뭉쳤어요.</p>
-          <div class="credit">소행성 243 이다 · NASA/JPL (Public domain)</div>
+        <div class="head"><span class="code">K2.1.4 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">떠돌던 가스와 먼지, 작은 바위들이 <em>중력</em>으로 끌어당기며 점점 크게 뭉쳤어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Asteroid 243 Ida · NASA/JPL (PD)</span></div>
         </div>
       </section>
-
+      <!-- 4. Body 3 -->
       <section class="slide" style="background-image:url('./slides/03_gibeon.jpg')">
-        <div class="cap">
-          <div class="num">4 / 9</div>
-          <p>뜨겁게 녹은 원시 지구에서 무거운 <em>철과 니켈</em>은 중심으로 가라앉아 단단한 핵이 되었어요.</p>
-          <div class="credit">기베온 철운석 단면 · Wikimedia Commons (CC BY 2.0)</div>
+        <div class="head"><span class="code">K2.1.4 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">뜨겁게 녹은 원시 지구에서 무거운 <em>철과 니켈</em>은 중심으로 가라앉아 단단한 핵이 되었어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Gibeon Meteorite · CC BY 2.0</span></div>
         </div>
       </section>
-
+      <!-- 5. Body 4 -->
       <section class="slide" style="background-image:url('./slides/04_kilauea.jpg')">
-        <div class="cap">
-          <div class="num">5 / 9</div>
-          <p>가벼운 암석은 위로 떠올라 뜨거운 <em>맨틀과 지각</em>으로 층이 나뉘었답니다.</p>
-          <div class="credit">킬라우에아 용암 호수 · USGS (Public domain)</div>
+        <div class="head"><span class="code">K2.1.4 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">가벼운 암석은 위로 떠올라 뜨거운 <em>맨틀과 지각</em>으로 층이 나뉘었답니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Kīlauea Lava Lake · USGS (PD)</span></div>
         </div>
       </section>
-
+      <!-- 6. Body 5 -->
       <section class="slide" style="background-image:url('./slides/05_lava_ocean.jpg')">
-        <div class="cap">
-          <div class="num">6 / 9</div>
-          <p>세월이 흐르며 펄펄 끓던 겉면이 서서히 식고, 얇은 <em>지각</em>과 넓은 바다가 자리를 잡았어요.</p>
-          <div class="credit">바다로 흘러든 용암 · Wikimedia Commons (CC BY-SA 3.0)</div>
+        <div class="head"><span class="code">K2.1.4 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">세월이 흐르며 펄펄 끓던 겉면이 서서히 식고, 얇은 <em>지각</em>과 넓은 바다가 자리를 잡았어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Lava Entering Ocean · CC BY-SA 3.0</span></div>
         </div>
       </section>
-
+      <!-- 7. Body 6 -->
       <section class="slide" style="background-image:url('./slides/06_plates.jpg')">
-        <div class="cap">
-          <div class="num">7 / 9</div>
-          <p>지구의 겉껍데기는 여러 개의 커다란 <em>판(Plate)</em>으로 나뉘어 지금도 아주 천천히 움직여요.</p>
-          <div class="credit">지각판 세계 지도 · USGS (Public domain)</div>
+        <div class="head"><span class="code">K2.1.4 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">지구의 겉껍데기는 여러 개의 커다란 <em>판(Plate)</em>으로 나뉘어 지금도 아주 천천히 움직여요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Tectonic Plates · USGS (PD)</span></div>
         </div>
       </section>
-
+      <!-- 8. Body 7 -->
       <section class="slide" style="background-image:url('./slides/07_earth_east.jpg')">
-        <div class="cap">
-          <div class="num">8 / 9</div>
-          <p>불타던 돌덩이가 수억 년을 견뎌, 오늘날 생명이 숨 쉬는 <em>푸른 지구</em>가 되었어요.</p>
-          <div class="credit">지구 동반구 · NASA (Public domain)</div>
+        <div class="head"><span class="code">K2.1.4 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">불타던 돌덩이가 수억 년을 견뎌, 오늘날 생명이 숨 쉬는 <em>푸른 지구</em>가 되었어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Eastern Hemisphere · NASA (PD)</span></div>
         </div>
       </section>
-
-      <section class="slide outro">
-        <div class="outro-box">
-          <div class="brand-line">LASBOOK</div>
-          <h2>다음 단원 이야기도<br>매일 카톡으로 받아 보세요</h2>
-          <p class="store">롯데마트 안산점 2층</p>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/07_earth_east.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 단원 이야기도 매일 카톡으로 받아 보세요<br /><strong>롯데마트 안산점 2층</strong></p>
           <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
           <div class="byline">by Editor-J</div>
         </div>
       </section>
     </div>
-    <button class="nav prev" id="prevBtn" aria-label="이전">‹</button>
-    <button class="nav next" id="nextBtn" aria-label="다음">›</button>
-    <div class="dots" id="dots"></div>
   </div>
-
-  <article class="seo-doc">
-    <a class="back" href="../../">← 라스북 인문수학 스토리북 목록으로</a>
-    <h1>K2.1.4 지구는 어떻게 태어났을까요?</h1>
-    <p class="meta">LASBOOK · 롯데마트 안산점 · ISBN 979-8-89533-003-6 · 작성 전승현 (by Editor-J)</p>
-
-    <section class="summary">
-      <h2>3줄 핵심 요약</h2>
-      <ul>
-        <li>지구는 약 45억 년 전 태양 주위를 돌던 가스와 먼지가 중력으로 뭉쳐 태어났어요.</li>
-        <li>뜨겁게 녹은 상태에서 무거운 철·니켈은 핵으로, 가벼운 암석은 맨틀과 지각으로 나뉘었어요.</li>
-        <li>내핵 온도 약 5,400℃, 얇은 지각은 여러 판으로 나뉘어 지금도 움직이고 있어요.</li>
-      </ul>
-    </section>
-
-    <section class="faq">
-      <h2>자주 묻는 질문</h2>
-      <h3>Q. 지구는 언제, 어떻게 만들어졌나요?</h3>
-      <p>NASA 기준 약 45억 년 전, 젊은 태양 주위를 돌던 가스와 먼지가 중력으로 계속 부딪혀 뭉치는 강착(accretion) 과정을 거쳐 태양에서 세 번째 행성으로 태어났습니다.</p>
-      <h3>Q. 지구 속은 왜 철과 바위 층으로 나뉘어 있나요?</h3>
-      <p>갓 태어난 지구가 뜨겁게 녹아 있을 때 무거운 철과 니켈은 중심으로 가라앉아 핵을 이루고, 상대적으로 가벼운 암석은 위로 떠올라 맨틀과 지각으로 나뉘었습니다.</p>
-      <h3>Q. 지구 내부는 얼마나 뜨겁고 두꺼운가요?</h3>
-      <p>중심의 내핵은 반지름 약 1,221km의 고체 철·니켈로 온도가 약 5,400도에 이릅니다. 그 밖을 약 2,300km 두께의 액체 외핵, 약 2,900km 두께의 맨틀, 그리고 대륙 평균 약 30km(해양 약 5km)의 얇은 지각이 감싸고 있습니다.</p>
-    </section>
-
-    <section class="deep">
-      <h2>더 깊이 읽기 &amp; 공식 출처</h2>
-      <ul>
-        <li><a href="https://lasbook.tistory.com/" target="_blank" rel="noopener">라스북 공식 티스토리 블로그 (이야기로 읽는 인문·과학·수학)</a></li>
-        <li><a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA Science — Facts About Earth</a></li>
-        <li><a href="https://science.nasa.gov/resource/a-rocky-planet-forms/" target="_blank" rel="noopener">NASA Science — A Rocky Planet Forms</a></li>
-        <li><a href="https://science.nasa.gov/missions/hubble/why-is-earth-so-dry/" target="_blank" rel="noopener">NASA Science — Why Is Earth So Dry?</a></li>
-        <li>사진 출처: NASA(Apollo 8, Eastern Hemisphere), NASA/JPL(243 Ida), USGS(Kīlauea, Tectonic plates), Wikimedia Commons(Gibeon meteorite CC BY 2.0, Lava entering ocean CC BY-SA 3.0)</li>
-      </ul>
-    </section>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>지구는 약 45억 년 전 태양 주위를 돌던 가스와 먼지가 중력으로 뭉쳐 태어났어요.</li>
+      <li>뜨겁게 녹은 상태에서 무거운 철·니켈은 핵으로, 가벼운 암석은 맨틀과 지각으로 나뉘었어요.</li>
+      <li>내핵 온도 약 5,400℃, 얇은 지각은 여러 판으로 나뉘어 지금도 움직이고 있어요.</li>
+    </ul>
+    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 지구는 언제, 어떻게 만들어졌나요?</div>
+      <div class="faq-a">NASA 기준 약 45억 년 전, 젊은 태양 주위를 돌던 가스와 먼지가 중력으로 계속 부딪혀 뭉치는 강착(accretion) 과정을 거쳐 태양에서 세 번째 행성으로 태어났습니다.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 지구 속은 왜 철과 바위 층으로 나뉘어 있나요?</div>
+      <div class="faq-a">갓 태어난 지구가 뜨겁게 녹아 있을 때 무거운 철과 니켈은 중심으로 가라앉아 핵을 이루고, 상대적으로 가벼운 암석은 위로 떠올라 맨틀과 지각으로 나뉘었습니다.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 지구 내부는 얼마나 뜨겁고 두꺼운가요?</div>
+      <div class="faq-a">중심의 내핵은 반지름 약 1,221km의 고체 철·니켈로 온도가 약 5,400도에 이릅니다. 그 밖을 약 2,300km 두께의 액체 외핵, 약 2,900km 두께의 맨틀, 그리고 대륙 평균 약 30km(해양 약 5km)의 얇은 지각이 감싸고 있습니다.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
+  <details class="sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA Science — Facts About Earth</a></li>
+      <li><a href="https://science.nasa.gov/resource/a-rocky-planet-forms/" target="_blank" rel="noopener">NASA Science — A Rocky Planet Forms</a></li>
+      <li><a href="https://science.nasa.gov/missions/hubble/why-is-earth-so-dry/" target="_blank" rel="noopener">NASA Science — Why Is Earth So Dry?</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k2.php" target="_blank" rel="noopener">라스북 공식 K2 커리큘럼 (K2.1.4)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg" target="_blank" rel="noopener">Apollo 8 Earthrise (NASA, PD)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:243_ida.jpg" target="_blank" rel="noopener">Asteroid 243 Ida (NASA/JPL, PD)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gibeon_meteorite_slice.jpg" target="_blank" rel="noopener">Gibeon meteorite slice (Wikimedia Commons, CC BY 2.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Kilauea_Lava_Lake_(12792432484).jpg" target="_blank" rel="noopener">Kīlauea Lava Lake (USGS, PD)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Lava_enering_ocean_3n.jpg" target="_blank" rel="noopener">Lava entering ocean (Wikimedia Commons, CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tectonic_plates.png" target="_blank" rel="noopener">Tectonic plates (USGS, PD)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Earth_Eastern_Hemisphere.jpg" target="_blank" rel="noopener">Earth Eastern Hemisphere (NASA, PD)</a></li>
+    </ul>
+  </details>
   <script>
     const track = document.getElementById('track');
     const slides = track.children.length;
@@ -253,6 +262,5 @@
     viewer.addEventListener('pointercancel', endDrag);
     go(0);
   </script>
-
 </body>
 </html>

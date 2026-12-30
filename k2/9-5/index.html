@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K2.9.5 식물은 어떻게 소리를 들을까요? | 라스북 안산점</title>
+  <meta name="description" content="2023 Cell 초음파 연구(Khait et al.)! 20~100kHz 스트레스 초음파와 진동 감지 — 라스북 롯데마트 안산점 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 롯데마트 안산점" />
+  <meta property="og:title" content="[K2.9.5] 식물은 어떻게 소리를 들을까요?" />
+  <meta property="og:description" content="2023 Cell 초음파 연구(Khait et al.)! 20~100kHz 스트레스 초음파와 진동 감지" />
+  <meta property="og:image" content="https://lasbooks.github.io/k2/9-5/cover.jpg" />
+  <meta property="og:url" content="https://lasbooks.github.io/k2/9-5/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k2/9-5/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K2.9.5 식물은 어떻게 소리를 들을까요?",
+      "description": "2023 Cell 초음파 연구(Khait et al.)! 20~100kHz 스트레스 초음파와 진동 감지",
+      "image": "https://lasbooks.github.io/k2/9-5/cover.jpg",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k2/9-5/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "식물이 내는 초음파를 사람도 들을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요! 사람은 약 20kHz까지만 들리지만 나방·박쥐·생쥐 같은 동물은 들을 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "식물에게 음악을 들려주면 정말 잘 자라나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "특정 주파수 진동이 세포 반응에 영향을 줄 수 있다는 연구는 있지만, 과장된 속설과 과학 사실은 구분해야 해요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
+    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../../">← 전체 목록</a>
+    <span id="counter">1 / 9</span>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 식물은 어떻게 소리를 들을까요?"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_tomato.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">조용해 보이는 <em>토마토 식물</em>도 목이 마르면 사람 귀에 안 들리는 소리를 낸대요!</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Tomato Plant · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_acoustic.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence"><em>2023년 《셀(Cell)》</em> 연구에서 식물이 <em>20~100kHz 초음파</em>를 방출함이 밝혀졌어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Acoustic Wave · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_leaves.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">물 부족 토마토는 시간당 약 <em>35회</em>, 담배는 <em>11회</em> 톡톡 터지는 소리를 냈답니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Green Leaves · CC BY 2.0</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_botanical.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">AI 모델은 온실 소음 속에서도 <em>84% 정확도</em>로 목마른 식물을 찾아냈어요!</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Botanical Garden · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_moth.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence"><em>나방과 생쥐</em>는 이 초음파를 3~5m 밖에서도 들을 수 있다고 연구진은 추정했죠.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Hawk Moth · CC BY 4.0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_primrose.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence"><em>달맞이꽃</em>처럼 꿀벌 날갯짓 진동에 반응해 꿀의 당도를 높이는 연구도 주목받아요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Evening Primrose · CC BY-SA 2.5</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_tuning_fork.jpg')">
+        <div class="head"><span class="code">K2.9.5 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">귀는 없지만 온몸으로 <em>공기와 땅의 떨림(진동)</em>을 섬세하게 느끼는 식물의 세계랍니다!</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Tuning Fork · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/01_tomato.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 단원 이야기도 매일 카톡으로 받아 보세요<br /><strong>롯데마트 안산점 2층</strong></p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>2023년 Cell(Khait 등) 연구는 가뭄·절단 스트레스를 받은 토마토·담배가 20~100kHz 초음파를 냄을 확인했어요.</li>
+      <li>줄기 물관 속 기포가 터지는(공동현상) 소리가 원인으로 추정되며 AI가 식물 상태를 84% 정확도로 구분했어요.</li>
+      <li>식물은 귀 대신 잎·꽃·세포벽의 기계적 진동 감지 능력으로 주변 떨림에 반응해요.</li>
+    </ul>
+    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 식물이 내는 초음파를 사람도 들을 수 있나요?</div>
+      <div class="faq-a">아니요! 사람은 약 20kHz까지만 들리지만 나방·박쥐·생쥐 같은 동물은 들을 수 있어요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 식물에게 음악을 들려주면 정말 잘 자라나요?</div>
+      <div class="faq-a">특정 주파수 진동이 세포 반응에 영향을 줄 수 있다는 연구는 있지만, 과장된 속설과 과학 사실은 구분해야 해요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/37001499/" target="_blank" rel="noopener">Cell (2023) — Khait et al. (PMID 37001499)</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k2.php" target="_blank" rel="noopener">라스북 공식 K2 커리큘럼 (K2.9.5)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Solanum_lycopersicum.jpg" target="_blank" rel="noopener">Solanum lycopersicum.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Acoustic.jpg" target="_blank" rel="noopener">Acoustic.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Green_leaves.jpg" target="_blank" rel="noopener">Green leaves.jpg (CC BY 2.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Botanical_garden.jpg" target="_blank" rel="noopener">Botanical garden.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hawk_moth.jpg" target="_blank" rel="noopener">Hawk moth.jpg (CC BY 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Evening_primrose.jpg" target="_blank" rel="noopener">Evening primrose.jpg (CC BY-SA 2.5)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Tuning_fork.jpg" target="_blank" rel="noopener">Tuning fork.jpg (CC BY-SA 3.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('viewer');
+    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    go(0);
+  </script>
+</body>
+</html>

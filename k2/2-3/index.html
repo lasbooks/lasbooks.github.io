@@ -126,12 +126,7 @@
       <a href="../../">← 전체 목록</a>
       <span id="counter">1 / 9</span>
     </div>
-    <nav class="jumpmenu" aria-label="섹션 바로가기">
-      <a href="#sec-viewer">📖 스토리</a>
-      <a href="#sec-summary">💡 요약</a>
-      <a href="#sec-faq">❓ FAQ</a>
-      <a href="#sec-sources">📚 출처</a>
-    </nav>
+    
   </header>
   <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
@@ -315,5 +310,6 @@
     document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
+  <script src="/nav.js" defer></script>
 </body>
 </html>

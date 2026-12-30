@@ -36,14 +36,66 @@
     :root { --bg:#07111f; --card:#0e1c30; --line:#1d324d; --text:#eef7ff; --muted:#9ec3df; --accent:#4fc3f7; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.5; min-height:100vh; }
-    header { max-width:960px; margin:0 auto; padding:40px 20px 24px; }
+    header { max-width:960px; margin:0 auto; padding:26px 20px 14px; }
     .brand { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.12em; font-weight:700; color:var(--accent); }
     .brand::before { content:""; width:28px; height:3px; background:var(--accent); border-radius:2px; }
     h1 { font-size:28px; margin-top:12px; letter-spacing:-.02em; }
     .sub { color:var(--muted); margin-top:6px; font-size:15px; }
-    .filters { max-width:960px; margin:0 auto; padding:0 20px 20px; display:flex; gap:8px; flex-wrap:wrap; }
-    .chip { border:1px solid var(--line); background:transparent; color:var(--muted); padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
-    .chip.active, .chip:hover { background:var(--accent); color:#061322; border-color:var(--accent); }
+    .sticky-bar {
+      position:sticky; top:0; z-index:100;
+      background:rgba(7,17,31,0.94);
+      backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .sticky-inner { max-width:960px; margin:0 auto; padding:10px 16px 8px; }
+    .jump-row { display:flex; gap:8px; align-items:center; flex-wrap:nowrap; }
+    .jump-select {
+      flex:1; min-width:0;
+      background:var(--card); color:var(--text);
+      border:1px solid var(--line); border-radius:10px;
+      padding:8px 26px 8px 10px; font-size:13px; font-weight:600;
+      appearance:none; -webkit-appearance:none;
+      background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+      background-position:calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size:5px 5px, 5px 5px;
+      background-repeat:no-repeat;
+    }
+    .jump-select:focus { outline:none; border-color:var(--accent); }
+    .top-btn {
+      flex:0 0 auto;
+      background:var(--card); color:var(--accent);
+      border:1px solid var(--line); border-radius:10px;
+      padding:8px 11px; font-size:12px; font-weight:700; cursor:pointer;
+      white-space:nowrap;
+    }
+    .top-btn:hover { border-color:var(--accent); }
+    .filters {
+      display:flex; gap:6px; overflow-x:auto; flex-wrap:nowrap;
+      padding:8px 0 2px; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .filters::-webkit-scrollbar { display:none; }
+    .topic-row {
+      display:flex; gap:6px; overflow-x:auto; flex-wrap:nowrap;
+      padding:6px 0 4px; -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+    }
+    .topic-row::-webkit-scrollbar { display:none; }
+    .chip, .tchip {
+      flex:0 0 auto; white-space:nowrap;
+      border:1px solid var(--line); background:transparent; color:var(--muted);
+      padding:5px 11px; border-radius:999px; font-size:12px; font-weight:600; cursor:pointer;
+    }
+    .chip.active, .chip:hover, .tchip.active, .tchip:hover {
+      background:var(--accent); color:#061322; border-color:var(--accent);
+    }
+    .status-line {
+      max-width:960px; margin:0 auto; padding:12px 20px 10px;
+      font-size:12px; color:var(--muted); display:flex; justify-content:space-between; align-items:center;
+      gap:8px; flex-wrap:wrap;
+    }
+    main { scroll-margin-top:138px; }
+    .card { scroll-margin-top:144px; }
     main { max-width:960px; margin:0 auto; padding:0 20px 64px; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
     .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .18s ease,border-color .18s ease; }
     .card:hover { transform:translateY(-3px); border-color:var(--accent); }
@@ -62,780 +114,798 @@
     <h1>라스북 인문수학 스토리북</h1>
     <p class="sub">이야기로 만나는 인문수학 · 롯데마트 안산점 2층</p>
   </header>
-  <nav class="filters" aria-label="단계 필터">
-    <button class="chip active" data-stage="ALL">전체</button>
-    <button class="chip" data-stage="K2">K2</button>
-    <button class="chip" data-stage="K3">K3</button>
-    <button class="chip" data-stage="K4">K4</button>
-    <button class="chip" data-stage="K5">K5</button>
-    <button class="chip" data-stage="K6">K6</button>
-    <button class="chip" data-stage="K7">K7</button>
-    <button class="chip" data-stage="G">G 시리즈</button>
-    <button class="chip" data-stage="S">S 시리즈</button>
-  </nav>
+  <div class="sticky-bar" id="stickyNav">
+    <div class="sticky-inner">
+      <div class="jump-row">
+        <select class="jump-select" id="topicSelect" aria-label="단원 그룹(Topic) 선택">
+          <option value="ALL">Topic 전체 보기</option>
+        </select>
+        <select class="jump-select" id="unitSelect" aria-label="개별 단원 바로 열기">
+          <option value="">단원 바로 열기…</option>
+        </select>
+        <button class="top-btn" id="toTopBtn" type="button" aria-label="맨 위로">↑ 맨 위</button>
+      </div>
+      <nav class="filters" aria-label="시리즈 필터">
+        <button class="chip active" data-stage="ALL">전체</button>
+        <button class="chip" data-stage="K2">K2</button>
+        <button class="chip" data-stage="K3">K3</button>
+        <button class="chip" data-stage="K4">K4</button>
+        <button class="chip" data-stage="K5">K5</button>
+        <button class="chip" data-stage="K6">K6</button>
+        <button class="chip" data-stage="K7">K7</button>
+        <button class="chip" data-stage="G">G 시리즈</button>
+        <button class="chip" data-stage="S">S 시리즈</button>
+      </nav>
+      <div class="topic-row" id="topicRow" aria-label="Topic 빠른 이동"></div>
+    </div>
+  </div>
+  <div class="status-line">
+    <span id="countText">전체 96권 표시 중</span>
+    <span>Topic 탭 = 필터 · 단원 선택 = 바로 열기</span>
+  </div>
   <main id="grid">
-    <a class="card" data-stage="K2" href="./k2/1-1/">
-      <img class="thumb" src="./k2/1-1/cover.jpg" alt="K2.1.1 빅뱅으로 알아보는 우주 탄생 이야기" />
+    <a class="card" id="unit-K2-1-1" data-stage="K2" data-topic="K2.1" data-unit="K2.1.1" href="./k2/1-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-1/cover.jpg" alt="K2.1.1 빅뱅으로 알아보는 우주 탄생 이야기" />
       <div class="meta">
         <span class="tag">K2.1.1 · 라스북</span>
         <div class="title">빅뱅으로 알아보는 우주 탄생 이야기</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-2/">
-      <img class="thumb" src="./k2/1-2/cover.jpg" alt="K2.1.2 우주에는 무엇이 살고 있을까요?" />
+    <a class="card" id="unit-K2-1-2" data-stage="K2" data-topic="K2.1" data-unit="K2.1.2" href="./k2/1-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-2/cover.jpg" alt="K2.1.2 우주에는 무엇이 살고 있을까요?" />
       <div class="meta">
         <span class="tag">K2.1.2 · 라스북</span>
         <div class="title">우주에는 무엇이 살고 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-3/">
-      <img class="thumb" src="./k2/1-3/cover.jpg" alt="K2.1.3 해와 별은 어떻게 태어났을까요?" />
+    <a class="card" id="unit-K2-1-3" data-stage="K2" data-topic="K2.1" data-unit="K2.1.3" href="./k2/1-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-3/cover.jpg" alt="K2.1.3 해와 별은 어떻게 태어났을까요?" />
       <div class="meta">
         <span class="tag">K2.1.3 · 라스북</span>
         <div class="title">해와 별은 어떻게 태어났을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-4/">
-      <img class="thumb" src="./k2/1-4/cover.jpg" alt="K2.1.4 지구는 어떻게 태어났을까요?" />
+    <a class="card" id="unit-K2-1-4" data-stage="K2" data-topic="K2.1" data-unit="K2.1.4" href="./k2/1-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-4/cover.jpg" alt="K2.1.4 지구는 어떻게 태어났을까요?" />
       <div class="meta">
         <span class="tag">K2.1.4 · 라스북</span>
         <div class="title">지구는 어떻게 태어났을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-5/">
-      <img class="thumb" src="./k2/1-5/cover.jpg" alt="K2.1.5 달은 어떻게 태어났을까요?" />
+    <a class="card" id="unit-K2-1-5" data-stage="K2" data-topic="K2.1" data-unit="K2.1.5" href="./k2/1-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-5/cover.jpg" alt="K2.1.5 달은 어떻게 태어났을까요?" />
       <div class="meta">
         <span class="tag">K2.1.5 · 라스북</span>
         <div class="title">달은 어떻게 태어났을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-6/">
-      <img class="thumb" src="./k2/1-6/cover.jpg" alt="K2.1.6 지구의 공기는 어떻게 만들어졌을까요?" />
+    <a class="card" id="unit-K2-1-6" data-stage="K2" data-topic="K2.1" data-unit="K2.1.6" href="./k2/1-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-6/cover.jpg" alt="K2.1.6 지구의 공기는 어떻게 만들어졌을까요?" />
       <div class="meta">
         <span class="tag">K2.1.6 · 라스북</span>
         <div class="title">지구의 공기는 어떻게 만들어졌을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-7/">
-      <img class="thumb" src="./k2/1-7/cover.jpg" alt="K2.1.7 지구 속에는 무엇이 들어 있을까요?" />
+    <a class="card" id="unit-K2-1-7" data-stage="K2" data-topic="K2.1" data-unit="K2.1.7" href="./k2/1-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-7/cover.jpg" alt="K2.1.7 지구 속에는 무엇이 들어 있을까요?" />
       <div class="meta">
         <span class="tag">K2.1.7 · 라스북</span>
         <div class="title">지구 속에는 무엇이 들어 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/1-8/">
-      <img class="thumb" src="./k2/1-8/cover.jpg" alt="K2.1.8 지구의 생명체는 어떻게 태어났을까요?" />
+    <a class="card" id="unit-K2-1-8" data-stage="K2" data-topic="K2.1" data-unit="K2.1.8" href="./k2/1-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/1-8/cover.jpg" alt="K2.1.8 지구의 생명체는 어떻게 태어났을까요?" />
       <div class="meta">
         <span class="tag">K2.1.8 · 라스북</span>
         <div class="title">지구의 생명체는 어떻게 태어났을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-1/">
-      <img class="thumb" src="./k2/2-1/cover.jpg" alt="K2.2.1 물은 어디서 왔을까요?" />
+    <a class="card" id="unit-K2-2-1" data-stage="K2" data-topic="K2.2" data-unit="K2.2.1" href="./k2/2-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-1/cover.jpg" alt="K2.2.1 물은 어디서 왔을까요?" />
       <div class="meta">
         <span class="tag">K2.2.1 · 라스북</span>
         <div class="title">물은 어디서 왔을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-2/">
-      <img class="thumb" src="./k2/2-2/cover.jpg" alt="K2.2.2 바다는 어떻게 만들어졌을까요?" />
+    <a class="card" id="unit-K2-2-2" data-stage="K2" data-topic="K2.2" data-unit="K2.2.2" href="./k2/2-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-2/cover.jpg" alt="K2.2.2 바다는 어떻게 만들어졌을까요?" />
       <div class="meta">
         <span class="tag">K2.2.2 · 라스북</span>
         <div class="title">바다는 어떻게 만들어졌을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-3/">
-      <img class="thumb" src="./k2/2-3/cover.jpg" alt="K2.2.3 유기물은 무엇일까요?" />
+    <a class="card" id="unit-K2-2-3" data-stage="K2" data-topic="K2.2" data-unit="K2.2.3" href="./k2/2-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-3/cover.jpg" alt="K2.2.3 유기물은 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.2.3 · 라스북</span>
         <div class="title">유기물은 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-4/">
-      <img class="thumb" src="./k2/2-4/cover.jpg" alt="K2.2.4 지구 최초의 생명체, 루카가 태어났어요" />
+    <a class="card" id="unit-K2-2-4" data-stage="K2" data-topic="K2.2" data-unit="K2.2.4" href="./k2/2-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-4/cover.jpg" alt="K2.2.4 지구 최초의 생명체, 루카가 태어났어요" />
       <div class="meta">
         <span class="tag">K2.2.4 · 라스북</span>
         <div class="title">지구 최초의 생명체, 루카가 태어났어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-5/">
-      <img class="thumb" src="./k2/2-5/cover.jpg" alt="K2.2.5 어떻게 세균으로 발전했을까요?" />
+    <a class="card" id="unit-K2-2-5" data-stage="K2" data-topic="K2.2" data-unit="K2.2.5" href="./k2/2-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-5/cover.jpg" alt="K2.2.5 어떻게 세균으로 발전했을까요?" />
       <div class="meta">
         <span class="tag">K2.2.5 · 라스북</span>
         <div class="title">어떻게 세균으로 발전했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-6/">
-      <img class="thumb" src="./k2/2-6/cover.jpg" alt="K2.2.6 핵을 가진 생명체가 나타났어요" />
+    <a class="card" id="unit-K2-2-6" data-stage="K2" data-topic="K2.2" data-unit="K2.2.6" href="./k2/2-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-6/cover.jpg" alt="K2.2.6 핵을 가진 생명체가 나타났어요" />
       <div class="meta">
         <span class="tag">K2.2.6 · 라스북</span>
         <div class="title">핵을 가진 생명체가 나타났어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-7/">
-      <img class="thumb" src="./k2/2-7/cover.jpg" alt="K2.2.7 공룡이 왔다가 사라졌어요" />
+    <a class="card" id="unit-K2-2-7" data-stage="K2" data-topic="K2.2" data-unit="K2.2.7" href="./k2/2-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-7/cover.jpg" alt="K2.2.7 공룡이 왔다가 사라졌어요" />
       <div class="meta">
         <span class="tag">K2.2.7 · 라스북</span>
         <div class="title">공룡이 왔다가 사라졌어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/2-8/">
-      <img class="thumb" src="./k2/2-8/cover.jpg" alt="K2.2.8 드디어, 포유류가 나타났어요" />
+    <a class="card" id="unit-K2-2-8" data-stage="K2" data-topic="K2.2" data-unit="K2.2.8" href="./k2/2-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/2-8/cover.jpg" alt="K2.2.8 드디어, 포유류가 나타났어요" />
       <div class="meta">
         <span class="tag">K2.2.8 · 라스북</span>
         <div class="title">드디어, 포유류가 나타났어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-1/">
-      <img class="thumb" src="./k2/3-1/cover.jpg" alt="K2.3.1 세상에 물이 없다면 어떻게 될까요?" />
+    <a class="card" id="unit-K2-3-1" data-stage="K2" data-topic="K2.3" data-unit="K2.3.1" href="./k2/3-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-1/cover.jpg" alt="K2.3.1 세상에 물이 없다면 어떻게 될까요?" />
       <div class="meta">
         <span class="tag">K2.3.1 · 라스북</span>
         <div class="title">세상에 물이 없다면 어떻게 될까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-2/">
-      <img class="thumb" src="./k2/3-2/cover.jpg" alt="K2.3.2 산소는 왜 필요할까요?" />
+    <a class="card" id="unit-K2-3-2" data-stage="K2" data-topic="K2.3" data-unit="K2.3.2" href="./k2/3-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-2/cover.jpg" alt="K2.3.2 산소는 왜 필요할까요?" />
       <div class="meta">
         <span class="tag">K2.3.2 · 라스북</span>
         <div class="title">산소는 왜 필요할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-3/">
-      <img class="thumb" src="./k2/3-3/cover.jpg" alt="K2.3.3 공기는 어떤 역할을 할까요?" />
+    <a class="card" id="unit-K2-3-3" data-stage="K2" data-topic="K2.3" data-unit="K2.3.3" href="./k2/3-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-3/cover.jpg" alt="K2.3.3 공기는 어떤 역할을 할까요?" />
       <div class="meta">
         <span class="tag">K2.3.3 · 라스북</span>
         <div class="title">공기는 어떤 역할을 할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-4/">
-      <img class="thumb" src="./k2/3-4/cover.jpg" alt="K2.3.4 온도는 왜 중요할까요?" />
+    <a class="card" id="unit-K2-3-4" data-stage="K2" data-topic="K2.3" data-unit="K2.3.4" href="./k2/3-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-4/cover.jpg" alt="K2.3.4 온도는 왜 중요할까요?" />
       <div class="meta">
         <span class="tag">K2.3.4 · 라스북</span>
         <div class="title">온도는 왜 중요할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-5/">
-      <img class="thumb" src="./k2/3-5/cover.jpg" alt="K2.3.5 에너지는 어디에서 왔을까요?" />
+    <a class="card" id="unit-K2-3-5" data-stage="K2" data-topic="K2.3" data-unit="K2.3.5" href="./k2/3-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-5/cover.jpg" alt="K2.3.5 에너지는 어디에서 왔을까요?" />
       <div class="meta">
         <span class="tag">K2.3.5 · 라스북</span>
         <div class="title">에너지는 어디에서 왔을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-6/">
-      <img class="thumb" src="./k2/3-6/cover.jpg" alt="K2.3.6 대기 속에는 어떤 친구들이 모여 있을까요?" />
+    <a class="card" id="unit-K2-3-6" data-stage="K2" data-topic="K2.3" data-unit="K2.3.6" href="./k2/3-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-6/cover.jpg" alt="K2.3.6 대기 속에는 어떤 친구들이 모여 있을까요?" />
       <div class="meta">
         <span class="tag">K2.3.6 · 라스북</span>
         <div class="title">대기 속에는 어떤 친구들이 모여 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-7/">
-      <img class="thumb" src="./k2/3-7/cover.jpg" alt="K2.3.7 비와 눈, 바람은 어디에서 생겨났을까요?" />
+    <a class="card" id="unit-K2-3-7" data-stage="K2" data-topic="K2.3" data-unit="K2.3.7" href="./k2/3-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-7/cover.jpg" alt="K2.3.7 비와 눈, 바람은 어디에서 생겨났을까요?" />
       <div class="meta">
         <span class="tag">K2.3.7 · 라스북</span>
         <div class="title">비와 눈, 바람은 어디에서 생겨났을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/3-8/">
-      <img class="thumb" src="./k2/3-8/cover.jpg" alt="K2.3.8 오존층이 없다면 무슨 일이 생길까요?" />
+    <a class="card" id="unit-K2-3-8" data-stage="K2" data-topic="K2.3" data-unit="K2.3.8" href="./k2/3-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/3-8/cover.jpg" alt="K2.3.8 오존층이 없다면 무슨 일이 생길까요?" />
       <div class="meta">
         <span class="tag">K2.3.8 · 라스북</span>
         <div class="title">오존층이 없다면 무슨 일이 생길까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-1/">
-      <img class="thumb" src="./k2/4-1/cover.jpg" alt="K2.4.1 인간은 어떻게 두 발로 걷기 시작했을까요?" />
+    <a class="card" id="unit-K2-4-1" data-stage="K2" data-topic="K2.4" data-unit="K2.4.1" href="./k2/4-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-1/cover.jpg" alt="K2.4.1 인간은 어떻게 두 발로 걷기 시작했을까요?" />
       <div class="meta">
         <span class="tag">K2.4.1 · 라스북</span>
         <div class="title">인간은 어떻게 두 발로 걷기 시작했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-2/">
-      <img class="thumb" src="./k2/4-2/cover.jpg" alt="K2.4.2 올챙이는 어떻게 개구리가 되었을까요?" />
+    <a class="card" id="unit-K2-4-2" data-stage="K2" data-topic="K2.4" data-unit="K2.4.2" href="./k2/4-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-2/cover.jpg" alt="K2.4.2 올챙이는 어떻게 개구리가 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.4.2 · 라스북</span>
         <div class="title">올챙이는 어떻게 개구리가 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-3/">
-      <img class="thumb" src="./k2/4-3/cover.jpg" alt="K2.4.3 강아지는 얼마나 빨리 달릴 수 있을까요?" />
+    <a class="card" id="unit-K2-4-3" data-stage="K2" data-topic="K2.4" data-unit="K2.4.3" href="./k2/4-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-3/cover.jpg" alt="K2.4.3 강아지는 얼마나 빨리 달릴 수 있을까요?" />
       <div class="meta">
         <span class="tag">K2.4.3 · 라스북</span>
         <div class="title">강아지는 얼마나 빨리 달릴 수 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-4/">
-      <img class="thumb" src="./k2/4-4/cover.jpg" alt="K2.4.4 말은 언제까지 달릴 수 있을까요?" />
+    <a class="card" id="unit-K2-4-4" data-stage="K2" data-topic="K2.4" data-unit="K2.4.4" href="./k2/4-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-4/cover.jpg" alt="K2.4.4 말은 언제까지 달릴 수 있을까요?" />
       <div class="meta">
         <span class="tag">K2.4.4 · 라스북</span>
         <div class="title">말은 언제까지 달릴 수 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-5/">
-      <img class="thumb" src="./k2/4-5/cover.jpg" alt="K2.4.5 방아벌레는 어떻게 높이 뛰어오를까요?" />
+    <a class="card" id="unit-K2-4-5" data-stage="K2" data-topic="K2.4" data-unit="K2.4.5" href="./k2/4-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-5/cover.jpg" alt="K2.4.5 방아벌레는 어떻게 높이 뛰어오를까요?" />
       <div class="meta">
         <span class="tag">K2.4.5 · 라스북</span>
         <div class="title">방아벌레는 어떻게 높이 뛰어오를까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-6/">
-      <img class="thumb" src="./k2/4-6/cover.jpg" alt="K2.4.6 타조는 왜 날지 못하고 뛰게 되었을까요?" />
+    <a class="card" id="unit-K2-4-6" data-stage="K2" data-topic="K2.4" data-unit="K2.4.6" href="./k2/4-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-6/cover.jpg" alt="K2.4.6 타조는 왜 날지 못하고 뛰게 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.4.6 · 라스북</span>
         <div class="title">타조는 왜 날지 못하고 뛰게 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-7/">
-      <img class="thumb" src="./k2/4-7/cover.jpg" alt="K2.4.7 아기 주머니 캥거루는 어떻게 뛸 수 있을까요?" />
+    <a class="card" id="unit-K2-4-7" data-stage="K2" data-topic="K2.4" data-unit="K2.4.7" href="./k2/4-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-7/cover.jpg" alt="K2.4.7 아기 주머니 캥거루는 어떻게 뛸 수 있을까요?" />
       <div class="meta">
         <span class="tag">K2.4.7 · 라스북</span>
         <div class="title">아기 주머니 캥거루는 어떻게 뛸 수 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/4-8/">
-      <img class="thumb" src="./k2/4-8/cover.jpg" alt="K2.4.8 세상에서 가장 빠른 동물은 무엇일까요?" />
+    <a class="card" id="unit-K2-4-8" data-stage="K2" data-topic="K2.4" data-unit="K2.4.8" href="./k2/4-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/4-8/cover.jpg" alt="K2.4.8 세상에서 가장 빠른 동물은 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.4.8 · 라스북</span>
         <div class="title">세상에서 가장 빠른 동물은 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-1/">
-      <img class="thumb" src="./k2/5-1/cover.jpg" alt="K2.5.1 태초에 지구는 어떤 모습이었을까요?" />
+    <a class="card" id="unit-K2-5-1" data-stage="K2" data-topic="K2.5" data-unit="K2.5.1" href="./k2/5-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-1/cover.jpg" alt="K2.5.1 태초에 지구는 어떤 모습이었을까요?" />
       <div class="meta">
         <span class="tag">K2.5.1 · 라스북</span>
         <div class="title">태초에 지구는 어떤 모습이었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-2/">
-      <img class="thumb" src="./k2/5-2/cover.jpg" alt="K2.5.2 지구에 반가운 식물이 찾아왔어요" />
+    <a class="card" id="unit-K2-5-2" data-stage="K2" data-topic="K2.5" data-unit="K2.5.2" href="./k2/5-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-2/cover.jpg" alt="K2.5.2 지구에 반가운 식물이 찾아왔어요" />
       <div class="meta">
         <span class="tag">K2.5.2 · 라스북</span>
         <div class="title">지구에 반가운 식물이 찾아왔어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-3/">
-      <img class="thumb" src="./k2/5-3/cover.jpg" alt="K2.5.3 산소가 식물에게 큰 도움을 줬어요" />
+    <a class="card" id="unit-K2-5-3" data-stage="K2" data-topic="K2.5" data-unit="K2.5.3" href="./k2/5-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-3/cover.jpg" alt="K2.5.3 산소가 식물에게 큰 도움을 줬어요" />
       <div class="meta">
         <span class="tag">K2.5.3 · 라스북</span>
         <div class="title">산소가 식물에게 큰 도움을 줬어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-4/">
-      <img class="thumb" src="./k2/5-4/cover.jpg" alt="K2.5.4 광합성 세균이 나타났어요" />
+    <a class="card" id="unit-K2-5-4" data-stage="K2" data-topic="K2.5" data-unit="K2.5.4" href="./k2/5-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-4/cover.jpg" alt="K2.5.4 광합성 세균이 나타났어요" />
       <div class="meta">
         <span class="tag">K2.5.4 · 라스북</span>
         <div class="title">광합성 세균이 나타났어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-5/">
-      <img class="thumb" src="./k2/5-5/cover.jpg" alt="K2.5.5 식물은 물속에서 태어났어요" />
+    <a class="card" id="unit-K2-5-5" data-stage="K2" data-topic="K2.5" data-unit="K2.5.5" href="./k2/5-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-5/cover.jpg" alt="K2.5.5 식물은 물속에서 태어났어요" />
       <div class="meta">
         <span class="tag">K2.5.5 · 라스북</span>
         <div class="title">식물은 물속에서 태어났어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-6/">
-      <img class="thumb" src="./k2/5-6/cover.jpg" alt="K2.5.6 식물이 땅으로 올라왔어요" />
+    <a class="card" id="unit-K2-5-6" data-stage="K2" data-topic="K2.5" data-unit="K2.5.6" href="./k2/5-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-6/cover.jpg" alt="K2.5.6 식물이 땅으로 올라왔어요" />
       <div class="meta">
         <span class="tag">K2.5.6 · 라스북</span>
         <div class="title">식물이 땅으로 올라왔어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-7/">
-      <img class="thumb" src="./k2/5-7/cover.jpg" alt="K2.5.7 남조식물은 세균과 가까이 살았어요" />
+    <a class="card" id="unit-K2-5-7" data-stage="K2" data-topic="K2.5" data-unit="K2.5.7" href="./k2/5-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-7/cover.jpg" alt="K2.5.7 남조식물은 세균과 가까이 살았어요" />
       <div class="meta">
         <span class="tag">K2.5.7 · 라스북</span>
         <div class="title">남조식물은 세균과 가까이 살았어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/5-8/">
-      <img class="thumb" src="./k2/5-8/cover.jpg" alt="K2.5.8 화석은 식물의 비밀을 쥐고 있어요" />
+    <a class="card" id="unit-K2-5-8" data-stage="K2" data-topic="K2.5" data-unit="K2.5.8" href="./k2/5-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/5-8/cover.jpg" alt="K2.5.8 화석은 식물의 비밀을 쥐고 있어요" />
       <div class="meta">
         <span class="tag">K2.5.8 · 라스북</span>
         <div class="title">화석은 식물의 비밀을 쥐고 있어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-1/">
-      <img class="thumb" src="./k2/6-1/cover.jpg" alt="K2.6.1 산소가 없어도 살 수 있었던 생물들" />
+    <a class="card" id="unit-K2-6-1" data-stage="K2" data-topic="K2.6" data-unit="K2.6.1" href="./k2/6-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-1/cover.jpg" alt="K2.6.1 산소가 없어도 살 수 있었던 생물들" />
       <div class="meta">
         <span class="tag">K2.6.1 · 라스북</span>
         <div class="title">산소가 없어도 살 수 있었던 생물들</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-2/">
-      <img class="thumb" src="./k2/6-2/cover.jpg" alt="K2.6.2 산소의 등장에 너무도 무서웠던 생물들" />
+    <a class="card" id="unit-K2-6-2" data-stage="K2" data-topic="K2.6" data-unit="K2.6.2" href="./k2/6-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-2/cover.jpg" alt="K2.6.2 산소의 등장에 너무도 무서웠던 생물들" />
       <div class="meta">
         <span class="tag">K2.6.2 · 라스북</span>
         <div class="title">산소의 등장에 너무도 무서웠던 생물들</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-3/">
-      <img class="thumb" src="./k2/6-3/cover.jpg" alt="K2.6.3 세균이 맨 먼저 산소를 이용했어요" />
+    <a class="card" id="unit-K2-6-3" data-stage="K2" data-topic="K2.6" data-unit="K2.6.3" href="./k2/6-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-3/cover.jpg" alt="K2.6.3 세균이 맨 먼저 산소를 이용했어요" />
       <div class="meta">
         <span class="tag">K2.6.3 · 라스북</span>
         <div class="title">세균이 맨 먼저 산소를 이용했어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-4/">
-      <img class="thumb" src="./k2/6-4/cover.jpg" alt="K2.6.4 고세균은 원핵세포로 이루어졌어요" />
+    <a class="card" id="unit-K2-6-4" data-stage="K2" data-topic="K2.6" data-unit="K2.6.4" href="./k2/6-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-4/cover.jpg" alt="K2.6.4 고세균은 원핵세포로 이루어졌어요" />
       <div class="meta">
         <span class="tag">K2.6.4 · 라스북</span>
         <div class="title">고세균은 원핵세포로 이루어졌어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-5/">
-      <img class="thumb" src="./k2/6-5/cover.jpg" alt="K2.6.5 진핵생물은 언제 어떻게 등장했어요?" />
+    <a class="card" id="unit-K2-6-5" data-stage="K2" data-topic="K2.6" data-unit="K2.6.5" href="./k2/6-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-5/cover.jpg" alt="K2.6.5 진핵생물은 언제 어떻게 등장했어요?" />
       <div class="meta">
         <span class="tag">K2.6.5 · 라스북</span>
         <div class="title">진핵생물은 언제 어떻게 등장했어요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-6/">
-      <img class="thumb" src="./k2/6-6/cover.jpg" alt="K2.6.6 그리파니아 화석 속에 들어 있는 비밀" />
+    <a class="card" id="unit-K2-6-6" data-stage="K2" data-topic="K2.6" data-unit="K2.6.6" href="./k2/6-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-6/cover.jpg" alt="K2.6.6 그리파니아 화석 속에 들어 있는 비밀" />
       <div class="meta">
         <span class="tag">K2.6.6 · 라스북</span>
         <div class="title">그리파니아 화석 속에 들어 있는 비밀</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-7/">
-      <img class="thumb" src="./k2/6-7/cover.jpg" alt="K2.6.7 로디니아 대륙이 사라지고 곤드와나 대륙이 만들어졌어요" />
+    <a class="card" id="unit-K2-6-7" data-stage="K2" data-topic="K2.6" data-unit="K2.6.7" href="./k2/6-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-7/cover.jpg" alt="K2.6.7 로디니아 대륙이 사라지고 곤드와나 대륙이 만들어졌어요" />
       <div class="meta">
         <span class="tag">K2.6.7 · 라스북</span>
         <div class="title">로디니아 대륙이 사라지고 곤드와나 대륙이 만들어졌어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/6-8/">
-      <img class="thumb" src="./k2/6-8/cover.jpg" alt="K2.6.8 산소는 단세포 생물의 세상을 열었어요" />
+    <a class="card" id="unit-K2-6-8" data-stage="K2" data-topic="K2.6" data-unit="K2.6.8" href="./k2/6-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/6-8/cover.jpg" alt="K2.6.8 산소는 단세포 생물의 세상을 열었어요" />
       <div class="meta">
         <span class="tag">K2.6.8 · 라스북</span>
         <div class="title">산소는 단세포 생물의 세상을 열었어요</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-1/">
-      <img class="thumb" src="./k2/7-1/cover.jpg" alt="K2.7.1 인간은 왜 두 발로 걷게 되었을까요?" />
+    <a class="card" id="unit-K2-7-1" data-stage="K2" data-topic="K2.7" data-unit="K2.7.1" href="./k2/7-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-1/cover.jpg" alt="K2.7.1 인간은 왜 두 발로 걷게 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.7.1 · 라스북</span>
         <div class="title">인간은 왜 두 발로 걷게 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-2/">
-      <img class="thumb" src="./k2/7-2/cover.jpg" alt="K2.7.2 인류는 언제부터 돌 도구를 사용했을까요?" />
+    <a class="card" id="unit-K2-7-2" data-stage="K2" data-topic="K2.7" data-unit="K2.7.2" href="./k2/7-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-2/cover.jpg" alt="K2.7.2 인류는 언제부터 돌 도구를 사용했을까요?" />
       <div class="meta">
         <span class="tag">K2.7.2 · 라스북</span>
         <div class="title">인류는 언제부터 돌 도구를 사용했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-3/">
-      <img class="thumb" src="./k2/7-3/cover.jpg" alt="K2.7.3 인류는 왜 아프리카를 탈출했을까요?" />
+    <a class="card" id="unit-K2-7-3" data-stage="K2" data-topic="K2.7" data-unit="K2.7.3" href="./k2/7-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-3/cover.jpg" alt="K2.7.3 인류는 왜 아프리카를 탈출했을까요?" />
       <div class="meta">
         <span class="tag">K2.7.3 · 라스북</span>
         <div class="title">인류는 왜 아프리카를 탈출했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-4/">
-      <img class="thumb" src="./k2/7-4/cover.jpg" alt="K2.7.4 인류는 어떻게 불을 사용하게 되었을까요?" />
+    <a class="card" id="unit-K2-7-4" data-stage="K2" data-topic="K2.7" data-unit="K2.7.4" href="./k2/7-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-4/cover.jpg" alt="K2.7.4 인류는 어떻게 불을 사용하게 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.7.4 · 라스북</span>
         <div class="title">인류는 어떻게 불을 사용하게 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-5/">
-      <img class="thumb" src="./k2/7-5/cover.jpg" alt="K2.7.5 최초로 요리를 했던 인류는 누구였을까요?" />
+    <a class="card" id="unit-K2-7-5" data-stage="K2" data-topic="K2.7" data-unit="K2.7.5" href="./k2/7-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-5/cover.jpg" alt="K2.7.5 최초로 요리를 했던 인류는 누구였을까요?" />
       <div class="meta">
         <span class="tag">K2.7.5 · 라스북</span>
         <div class="title">최초로 요리를 했던 인류는 누구였을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-6/">
-      <img class="thumb" src="./k2/7-6/cover.jpg" alt="K2.7.6 인류는 왜 옷을 만들어 입었을까요?" />
+    <a class="card" id="unit-K2-7-6" data-stage="K2" data-topic="K2.7" data-unit="K2.7.6" href="./k2/7-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-6/cover.jpg" alt="K2.7.6 인류는 왜 옷을 만들어 입었을까요?" />
       <div class="meta">
         <span class="tag">K2.7.6 · 라스북</span>
         <div class="title">인류는 왜 옷을 만들어 입었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-7/">
-      <img class="thumb" src="./k2/7-7/cover.jpg" alt="K2.7.7 인류는 언제부터 사랑에 눈을 떴을까요?" />
+    <a class="card" id="unit-K2-7-7" data-stage="K2" data-topic="K2.7" data-unit="K2.7.7" href="./k2/7-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-7/cover.jpg" alt="K2.7.7 인류는 언제부터 사랑에 눈을 떴을까요?" />
       <div class="meta">
         <span class="tag">K2.7.7 · 라스북</span>
         <div class="title">인류는 언제부터 사랑에 눈을 떴을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/7-8/">
-      <img class="thumb" src="./k2/7-8/cover.jpg" alt="K2.7.8 현생 인류의 조상은 누구였을까요?" />
+    <a class="card" id="unit-K2-7-8" data-stage="K2" data-topic="K2.7" data-unit="K2.7.8" href="./k2/7-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/7-8/cover.jpg" alt="K2.7.8 현생 인류의 조상은 누구였을까요?" />
       <div class="meta">
         <span class="tag">K2.7.8 · 라스북</span>
         <div class="title">현생 인류의 조상은 누구였을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-1/">
-      <img class="thumb" src="./k2/8-1/cover.jpg" alt="K2.8.1 벼농사는 언제부터 짓기 시작했을까요?" />
+    <a class="card" id="unit-K2-8-1" data-stage="K2" data-topic="K2.8" data-unit="K2.8.1" href="./k2/8-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-1/cover.jpg" alt="K2.8.1 벼농사는 언제부터 짓기 시작했을까요?" />
       <div class="meta">
         <span class="tag">K2.8.1 · 라스북</span>
         <div class="title">벼농사는 언제부터 짓기 시작했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-2/">
-      <img class="thumb" src="./k2/8-2/cover.jpg" alt="K2.8.2 쌀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?" />
+    <a class="card" id="unit-K2-8-2" data-stage="K2" data-topic="K2.8" data-unit="K2.8.2" href="./k2/8-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-2/cover.jpg" alt="K2.8.2 쌀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?" />
       <div class="meta">
         <span class="tag">K2.8.2 · 라스북</span>
         <div class="title">쌀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-3/">
-      <img class="thumb" src="./k2/8-3/cover.jpg" alt="K2.8.3 밀농사는 언제부터 짓기 시작했을까요?" />
+    <a class="card" id="unit-K2-8-3" data-stage="K2" data-topic="K2.8" data-unit="K2.8.3" href="./k2/8-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-3/cover.jpg" alt="K2.8.3 밀농사는 언제부터 짓기 시작했을까요?" />
       <div class="meta">
         <span class="tag">K2.8.3 · 라스북</span>
         <div class="title">밀농사는 언제부터 짓기 시작했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-4/">
-      <img class="thumb" src="./k2/8-4/cover.jpg" alt="K2.8.4 밀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?" />
+    <a class="card" id="unit-K2-8-4" data-stage="K2" data-topic="K2.8" data-unit="K2.8.4" href="./k2/8-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-4/cover.jpg" alt="K2.8.4 밀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?" />
       <div class="meta">
         <span class="tag">K2.8.4 · 라스북</span>
         <div class="title">밀로 요리할 수 있는 음식에는 어떤 것들이 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-5/">
-      <img class="thumb" src="./k2/8-5/cover.jpg" alt="K2.8.5 동양 사람들은 왜 밥을 먹게 되었을까요?" />
+    <a class="card" id="unit-K2-8-5" data-stage="K2" data-topic="K2.8" data-unit="K2.8.5" href="./k2/8-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-5/cover.jpg" alt="K2.8.5 동양 사람들은 왜 밥을 먹게 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.8.5 · 라스북</span>
         <div class="title">동양 사람들은 왜 밥을 먹게 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-6/">
-      <img class="thumb" src="./k2/8-6/cover.jpg" alt="K2.8.6 서양 사람들은 왜 빵을 먹게 되었을까요?" />
+    <a class="card" id="unit-K2-8-6" data-stage="K2" data-topic="K2.8" data-unit="K2.8.6" href="./k2/8-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-6/cover.jpg" alt="K2.8.6 서양 사람들은 왜 빵을 먹게 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.8.6 · 라스북</span>
         <div class="title">서양 사람들은 왜 빵을 먹게 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-7/">
-      <img class="thumb" src="./k2/8-7/cover.jpg" alt="K2.8.7 밥을 먹는 사람들에게 공동체는 왜 중요했을까요?" />
+    <a class="card" id="unit-K2-8-7" data-stage="K2" data-topic="K2.8" data-unit="K2.8.7" href="./k2/8-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-7/cover.jpg" alt="K2.8.7 밥을 먹는 사람들에게 공동체는 왜 중요했을까요?" />
       <div class="meta">
         <span class="tag">K2.8.7 · 라스북</span>
         <div class="title">밥을 먹는 사람들에게 공동체는 왜 중요했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/8-8/">
-      <img class="thumb" src="./k2/8-8/cover.jpg" alt="K2.8.8 빵을 먹는 사람들에게 자유는 왜 중요했을까요?" />
+    <a class="card" id="unit-K2-8-8" data-stage="K2" data-topic="K2.8" data-unit="K2.8.8" href="./k2/8-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/8-8/cover.jpg" alt="K2.8.8 빵을 먹는 사람들에게 자유는 왜 중요했을까요?" />
       <div class="meta">
         <span class="tag">K2.8.8 · 라스북</span>
         <div class="title">빵을 먹는 사람들에게 자유는 왜 중요했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-1/">
-      <img class="thumb" src="./k2/9-1/cover.jpg" alt="K2.9.1 식물은 곤충의 공격을 어떻게 피할까요?" />
+    <a class="card" id="unit-K2-9-1" data-stage="K2" data-topic="K2.9" data-unit="K2.9.1" href="./k2/9-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-1/cover.jpg" alt="K2.9.1 식물은 곤충의 공격을 어떻게 피할까요?" />
       <div class="meta">
         <span class="tag">K2.9.1 · 라스북</span>
         <div class="title">식물은 곤충의 공격을 어떻게 피할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-2/">
-      <img class="thumb" src="./k2/9-2/cover.jpg" alt="K2.9.2 식물은 스트레스를 어떻게 이겨낼까요?" />
+    <a class="card" id="unit-K2-9-2" data-stage="K2" data-topic="K2.9" data-unit="K2.9.2" href="./k2/9-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-2/cover.jpg" alt="K2.9.2 식물은 스트레스를 어떻게 이겨낼까요?" />
       <div class="meta">
         <span class="tag">K2.9.2 · 라스북</span>
         <div class="title">식물은 스트레스를 어떻게 이겨낼까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-3/">
-      <img class="thumb" src="./k2/9-3/cover.jpg" alt="K2.9.3 식물의 뿌리는 어떤 역할을 할까요?" />
+    <a class="card" id="unit-K2-9-3" data-stage="K2" data-topic="K2.9" data-unit="K2.9.3" href="./k2/9-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-3/cover.jpg" alt="K2.9.3 식물의 뿌리는 어떤 역할을 할까요?" />
       <div class="meta">
         <span class="tag">K2.9.3 · 라스북</span>
         <div class="title">식물의 뿌리는 어떤 역할을 할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-4/">
-      <img class="thumb" src="./k2/9-4/cover.jpg" alt="K2.9.4 식물의 꽃은 어떤 역할을 할까요?" />
+    <a class="card" id="unit-K2-9-4" data-stage="K2" data-topic="K2.9" data-unit="K2.9.4" href="./k2/9-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-4/cover.jpg" alt="K2.9.4 식물의 꽃은 어떤 역할을 할까요?" />
       <div class="meta">
         <span class="tag">K2.9.4 · 라스북</span>
         <div class="title">식물의 꽃은 어떤 역할을 할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-5/">
-      <img class="thumb" src="./k2/9-5/cover.jpg" alt="K2.9.5 식물은 어떻게 소리를 들을까요?" />
+    <a class="card" id="unit-K2-9-5" data-stage="K2" data-topic="K2.9" data-unit="K2.9.5" href="./k2/9-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-5/cover.jpg" alt="K2.9.5 식물은 어떻게 소리를 들을까요?" />
       <div class="meta">
         <span class="tag">K2.9.5 · 라스북</span>
         <div class="title">식물은 어떻게 소리를 들을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-6/">
-      <img class="thumb" src="./k2/9-6/cover.jpg" alt="K2.9.6 식물은 촉감을 가지고 있을까요?" />
+    <a class="card" id="unit-K2-9-6" data-stage="K2" data-topic="K2.9" data-unit="K2.9.6" href="./k2/9-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-6/cover.jpg" alt="K2.9.6 식물은 촉감을 가지고 있을까요?" />
       <div class="meta">
         <span class="tag">K2.9.6 · 라스북</span>
         <div class="title">식물은 촉감을 가지고 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-7/">
-      <img class="thumb" src="./k2/9-7/cover.jpg" alt="K2.9.7 식물은 냄새를 맡을 수 있을까요?" />
+    <a class="card" id="unit-K2-9-7" data-stage="K2" data-topic="K2.9" data-unit="K2.9.7" href="./k2/9-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-7/cover.jpg" alt="K2.9.7 식물은 냄새를 맡을 수 있을까요?" />
       <div class="meta">
         <span class="tag">K2.9.7 · 라스북</span>
         <div class="title">식물은 냄새를 맡을 수 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/9-8/">
-      <img class="thumb" src="./k2/9-8/cover.jpg" alt="K2.9.8 식물은 지능을 가지고 있을까요?" />
+    <a class="card" id="unit-K2-9-8" data-stage="K2" data-topic="K2.9" data-unit="K2.9.8" href="./k2/9-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/9-8/cover.jpg" alt="K2.9.8 식물은 지능을 가지고 있을까요?" />
       <div class="meta">
         <span class="tag">K2.9.8 · 라스북</span>
         <div class="title">식물은 지능을 가지고 있을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-1/">
-      <img class="thumb" src="./k2/10-1/cover.jpg" alt="K2.10.1 식물은 왜 아름다운 꽃을 피울까요?" />
+    <a class="card" id="unit-K2-10-1" data-stage="K2" data-topic="K2.10" data-unit="K2.10.1" href="./k2/10-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-1/cover.jpg" alt="K2.10.1 식물은 왜 아름다운 꽃을 피울까요?" />
       <div class="meta">
         <span class="tag">K2.10.1 · 라스북</span>
         <div class="title">식물은 왜 아름다운 꽃을 피울까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-2/">
-      <img class="thumb" src="./k2/10-2/cover.jpg" alt="K2.10.2 식물에게는 왜 햇빛이 필요할까요?" />
+    <a class="card" id="unit-K2-10-2" data-stage="K2" data-topic="K2.10" data-unit="K2.10.2" href="./k2/10-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-2/cover.jpg" alt="K2.10.2 식물에게는 왜 햇빛이 필요할까요?" />
       <div class="meta">
         <span class="tag">K2.10.2 · 라스북</span>
         <div class="title">식물에게는 왜 햇빛이 필요할까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-3/">
-      <img class="thumb" src="./k2/10-3/cover.jpg" alt="K2.10.3 지구상에는 왜 속씨식물이 많을까요?" />
+    <a class="card" id="unit-K2-10-3" data-stage="K2" data-topic="K2.10" data-unit="K2.10.3" href="./k2/10-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-3/cover.jpg" alt="K2.10.3 지구상에는 왜 속씨식물이 많을까요?" />
       <div class="meta">
         <span class="tag">K2.10.3 · 라스북</span>
         <div class="title">지구상에는 왜 속씨식물이 많을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-4/">
-      <img class="thumb" src="./k2/10-4/cover.jpg" alt="K2.10.4 은행나무는 왜 화석 식물이 되었을까요?" />
+    <a class="card" id="unit-K2-10-4" data-stage="K2" data-topic="K2.10" data-unit="K2.10.4" href="./k2/10-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-4/cover.jpg" alt="K2.10.4 은행나무는 왜 화석 식물이 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.10.4 · 라스북</span>
         <div class="title">은행나무는 왜 화석 식물이 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-5/">
-      <img class="thumb" src="./k2/10-5/cover.jpg" alt="K2.10.5 꽃가루받이에 유리한 식물은 무엇일까요?" />
+    <a class="card" id="unit-K2-10-5" data-stage="K2" data-topic="K2.10" data-unit="K2.10.5" href="./k2/10-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-5/cover.jpg" alt="K2.10.5 꽃가루받이에 유리한 식물은 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.10.5 · 라스북</span>
         <div class="title">꽃가루받이에 유리한 식물은 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-6/">
-      <img class="thumb" src="./k2/10-6/cover.jpg" alt="K2.10.6 식물이 열매를 맺는 이유는 무엇일까요?" />
+    <a class="card" id="unit-K2-10-6" data-stage="K2" data-topic="K2.10" data-unit="K2.10.6" href="./k2/10-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-6/cover.jpg" alt="K2.10.6 식물이 열매를 맺는 이유는 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.10.6 · 라스북</span>
         <div class="title">식물이 열매를 맺는 이유는 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-7/">
-      <img class="thumb" src="./k2/10-7/cover.jpg" alt="K2.10.7 익기 전 식물의 열매는 왜 녹색일까요?" />
+    <a class="card" id="unit-K2-10-7" data-stage="K2" data-topic="K2.10" data-unit="K2.10.7" href="./k2/10-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-7/cover.jpg" alt="K2.10.7 익기 전 식물의 열매는 왜 녹색일까요?" />
       <div class="meta">
         <span class="tag">K2.10.7 · 라스북</span>
         <div class="title">익기 전 식물의 열매는 왜 녹색일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/10-8/">
-      <img class="thumb" src="./k2/10-8/cover.jpg" alt="K2.10.8 식물은 살아남기 위해 어떻게 씨를 퍼뜨릴까요?" />
+    <a class="card" id="unit-K2-10-8" data-stage="K2" data-topic="K2.10" data-unit="K2.10.8" href="./k2/10-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/10-8/cover.jpg" alt="K2.10.8 식물은 살아남기 위해 어떻게 씨를 퍼뜨릴까요?" />
       <div class="meta">
         <span class="tag">K2.10.8 · 라스북</span>
         <div class="title">식물은 살아남기 위해 어떻게 씨를 퍼뜨릴까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-1/">
-      <img class="thumb" src="./k2/11-1/cover.jpg" alt="K2.11.1 하늘과 땅을 주관하고 인간을 지키는 제우스" />
+    <a class="card" id="unit-K2-11-1" data-stage="K2" data-topic="K2.11" data-unit="K2.11.1" href="./k2/11-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-1/cover.jpg" alt="K2.11.1 하늘과 땅을 주관하고 인간을 지키는 제우스" />
       <div class="meta">
         <span class="tag">K2.11.1 · 라스북</span>
         <div class="title">하늘과 땅을 주관하고 인간을 지키는 제우스</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-2/">
-      <img class="thumb" src="./k2/11-2/cover.jpg" alt="K2.11.2 결혼과 출산을 관장하는 헤라" />
+    <a class="card" id="unit-K2-11-2" data-stage="K2" data-topic="K2.11" data-unit="K2.11.2" href="./k2/11-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-2/cover.jpg" alt="K2.11.2 결혼과 출산을 관장하는 헤라" />
       <div class="meta">
         <span class="tag">K2.11.2 · 라스북</span>
         <div class="title">결혼과 출산을 관장하는 헤라</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-3/">
-      <img class="thumb" src="./k2/11-3/cover.jpg" alt="K2.11.3 미와 사랑을 주관하는 아프로디테" />
+    <a class="card" id="unit-K2-11-3" data-stage="K2" data-topic="K2.11" data-unit="K2.11.3" href="./k2/11-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-3/cover.jpg" alt="K2.11.3 미와 사랑을 주관하는 아프로디테" />
       <div class="meta">
         <span class="tag">K2.11.3 · 라스북</span>
         <div class="title">미와 사랑을 주관하는 아프로디테</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-4/">
-      <img class="thumb" src="./k2/11-4/cover.jpg" alt="K2.11.4 곡물과 농업 기술을 관장하는 데메테르" />
+    <a class="card" id="unit-K2-11-4" data-stage="K2" data-topic="K2.11" data-unit="K2.11.4" href="./k2/11-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-4/cover.jpg" alt="K2.11.4 곡물과 농업 기술을 관장하는 데메테르" />
       <div class="meta">
         <span class="tag">K2.11.4 · 라스북</span>
         <div class="title">곡물과 농업 기술을 관장하는 데메테르</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-5/">
-      <img class="thumb" src="./k2/11-5/cover.jpg" alt="K2.11.5 죽은 사람의 망령을 저승으로 인도하는 헤르메스" />
+    <a class="card" id="unit-K2-11-5" data-stage="K2" data-topic="K2.11" data-unit="K2.11.5" href="./k2/11-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-5/cover.jpg" alt="K2.11.5 죽은 사람의 망령을 저승으로 인도하는 헤르메스" />
       <div class="meta">
         <span class="tag">K2.11.5 · 라스북</span>
         <div class="title">죽은 사람의 망령을 저승으로 인도하는 헤르메스</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-6/">
-      <img class="thumb" src="./k2/11-6/cover.jpg" alt="K2.11.6 자연의 생성과 포도주를 다스리는 디오니소스" />
+    <a class="card" id="unit-K2-11-6" data-stage="K2" data-topic="K2.11" data-unit="K2.11.6" href="./k2/11-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-6/cover.jpg" alt="K2.11.6 자연의 생성과 포도주를 다스리는 디오니소스" />
       <div class="meta">
         <span class="tag">K2.11.6 · 라스북</span>
         <div class="title">자연의 생성과 포도주를 다스리는 디오니소스</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-7/">
-      <img class="thumb" src="./k2/11-7/cover.jpg" alt="K2.11.7 바다와 강, 우물을 지배하는 포세이돈" />
+    <a class="card" id="unit-K2-11-7" data-stage="K2" data-topic="K2.11" data-unit="K2.11.7" href="./k2/11-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-7/cover.jpg" alt="K2.11.7 바다와 강, 우물을 지배하는 포세이돈" />
       <div class="meta">
         <span class="tag">K2.11.7 · 라스북</span>
         <div class="title">바다와 강, 우물을 지배하는 포세이돈</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/11-8/">
-      <img class="thumb" src="./k2/11-8/cover.jpg" alt="K2.11.8 음악과 의료, 시를 관장하는 아폴론" />
+    <a class="card" id="unit-K2-11-8" data-stage="K2" data-topic="K2.11" data-unit="K2.11.8" href="./k2/11-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/11-8/cover.jpg" alt="K2.11.8 음악과 의료, 시를 관장하는 아폴론" />
       <div class="meta">
         <span class="tag">K2.11.8 · 라스북</span>
         <div class="title">음악과 의료, 시를 관장하는 아폴론</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-1/">
-      <img class="thumb" src="./k2/12-1/cover.jpg" alt="K2.12.1 가장 오래된 수학의 유물, 레봄버뼈는 무엇일까요?" />
+    <a class="card" id="unit-K2-12-1" data-stage="K2" data-topic="K2.12" data-unit="K2.12.1" href="./k2/12-1/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-1/cover.jpg" alt="K2.12.1 가장 오래된 수학의 유물, 레봄버뼈는 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.12.1 · 라스북</span>
         <div class="title">가장 오래된 수학의 유물, 레봄버뼈는 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-2/">
-      <img class="thumb" src="./k2/12-2/cover.jpg" alt="K2.12.2 인류 최초로 시간을 측정했던 이상고뼈는 무엇일까요?" />
+    <a class="card" id="unit-K2-12-2" data-stage="K2" data-topic="K2.12" data-unit="K2.12.2" href="./k2/12-2/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-2/cover.jpg" alt="K2.12.2 인류 최초로 시간을 측정했던 이상고뼈는 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.12.2 · 라스북</span>
         <div class="title">인류 최초로 시간을 측정했던 이상고뼈는 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-3/">
-      <img class="thumb" src="./k2/12-3/cover.jpg" alt="K2.12.3 구석기 시대에 사용했던 계산막대란 무엇일까요?" />
+    <a class="card" id="unit-K2-12-3" data-stage="K2" data-topic="K2.12" data-unit="K2.12.3" href="./k2/12-3/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-3/cover.jpg" alt="K2.12.3 구석기 시대에 사용했던 계산막대란 무엇일까요?" />
       <div class="meta">
         <span class="tag">K2.12.3 · 라스북</span>
         <div class="title">구석기 시대에 사용했던 계산막대란 무엇일까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-4/">
-      <img class="thumb" src="./k2/12-4/cover.jpg" alt="K2.12.4 신석기 시대에는 어떤 계산 도구가 필요했을까요?" />
+    <a class="card" id="unit-K2-12-4" data-stage="K2" data-topic="K2.12" data-unit="K2.12.4" href="./k2/12-4/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-4/cover.jpg" alt="K2.12.4 신석기 시대에는 어떤 계산 도구가 필요했을까요?" />
       <div class="meta">
         <span class="tag">K2.12.4 · 라스북</span>
         <div class="title">신석기 시대에는 어떤 계산 도구가 필요했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-5/">
-      <img class="thumb" src="./k2/12-5/cover.jpg" alt="K2.12.5 바빌로니아에서는 어떤 숫자 체계가 등장했을까요?" />
+    <a class="card" id="unit-K2-12-5" data-stage="K2" data-topic="K2.12" data-unit="K2.12.5" href="./k2/12-5/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-5/cover.jpg" alt="K2.12.5 바빌로니아에서는 어떤 숫자 체계가 등장했을까요?" />
       <div class="meta">
         <span class="tag">K2.12.5 · 라스북</span>
         <div class="title">바빌로니아에서는 어떤 숫자 체계가 등장했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-6/">
-      <img class="thumb" src="./k2/12-6/cover.jpg" alt="K2.12.6 고대 이집트 왕국에서는 어떤 숫자를 사용했을까요?" />
+    <a class="card" id="unit-K2-12-6" data-stage="K2" data-topic="K2.12" data-unit="K2.12.6" href="./k2/12-6/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-6/cover.jpg" alt="K2.12.6 고대 이집트 왕국에서는 어떤 숫자를 사용했을까요?" />
       <div class="meta">
         <span class="tag">K2.12.6 · 라스북</span>
         <div class="title">고대 이집트 왕국에서는 어떤 숫자를 사용했을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-7/">
-      <img class="thumb" src="./k2/12-7/cover.jpg" alt="K2.12.7 왜 피타고라스가 그리스 수학의 아버지가 되었을까요?" />
+    <a class="card" id="unit-K2-12-7" data-stage="K2" data-topic="K2.12" data-unit="K2.12.7" href="./k2/12-7/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-7/cover.jpg" alt="K2.12.7 왜 피타고라스가 그리스 수학의 아버지가 되었을까요?" />
       <div class="meta">
         <span class="tag">K2.12.7 · 라스북</span>
         <div class="title">왜 피타고라스가 그리스 수학의 아버지가 되었을까요?</div>
         <div class="desc">2026.12.30 · 총 9장</div>
       </div>
     </a>
-    <a class="card" data-stage="K2" href="./k2/12-8/">
-      <img class="thumb" src="./k2/12-8/cover.jpg" alt="K2.12.8 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?" />
+    <a class="card" id="unit-K2-12-8" data-stage="K2" data-topic="K2.12" data-unit="K2.12.8" href="./k2/12-8/">
+      <img class="thumb" loading="lazy" decoding="async" src="./k2/12-8/cover.jpg" alt="K2.12.8 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?" />
       <div class="meta">
         <span class="tag">K2.12.8 · 라스북</span>
         <div class="title">최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?</div>
@@ -851,16 +921,152 @@
     </span>
   </footer>
   <script>
-    const chips = document.querySelectorAll('.chip');
-    const cards = document.querySelectorAll('.card');
-    chips.forEach(c => c.addEventListener('click', () => {
-      chips.forEach(x => x.classList.remove('active'));
-      c.classList.add('active');
-      const st = c.dataset.stage;
+    const stageChips = Array.from(document.querySelectorAll('.chip'));
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const topicSelect = document.getElementById('topicSelect');
+    const unitSelect = document.getElementById('unitSelect');
+    const topicRow = document.getElementById('topicRow');
+    const countText = document.getElementById('countText');
+    const toTopBtn = document.getElementById('toTopBtn');
+
+    let curStage = 'ALL';
+    let curTopic = 'ALL';
+
+    function sortCode(a, b) {
+      const pa = a.split('.'); const pb = b.split('.');
+      if (pa[0] !== pb[0]) return pa[0].localeCompare(pb[0]);
+      return Number(pa[1] || 0) - Number(pb[1] || 0);
+    }
+
+    function getTopicsForStage(stage) {
+      const map = new Map();
       cards.forEach(card => {
-        card.style.display = (st === 'ALL' || card.dataset.stage === st) ? 'block' : 'none';
+        if (stage !== 'ALL' && card.dataset.stage !== stage) return;
+        const t = card.dataset.topic;
+        if (!t) return;
+        map.set(t, (map.get(t) || 0) + 1);
       });
+      return Array.from(map.entries()).sort((a, b) => sortCode(a[0], b[0]));
+    }
+
+    function rebuildTopicControls() {
+      const topics = getTopicsForStage(curStage);
+      topicSelect.innerHTML = '';
+      const allOpt = document.createElement('option');
+      allOpt.value = 'ALL';
+      allOpt.textContent = curStage === 'ALL' ? `전체 Topic (${cards.length}권)` : `${curStage} 전체`;
+      topicSelect.appendChild(allOpt);
+      topics.forEach(([t, cnt]) => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.textContent = `${t} (${cnt}권)`;
+        topicSelect.appendChild(opt);
+      });
+      topicSelect.value = topics.some(([t]) => t === curTopic) ? curTopic : 'ALL';
+      curTopic = topicSelect.value;
+
+      topicRow.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'tchip' + (curTopic === 'ALL' ? ' active' : '');
+      allBtn.textContent = 'Topic 전체';
+      allBtn.addEventListener('click', () => { curTopic = 'ALL'; applyFilters(true); });
+      topicRow.appendChild(allBtn);
+
+      topics.forEach(([t]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tchip' + (curTopic === t ? ' active' : '');
+        b.textContent = t;
+        b.addEventListener('click', () => {
+          curTopic = (curTopic === t) ? 'ALL' : t;
+          applyFilters(true);
+        });
+        topicRow.appendChild(b);
+      });
+    }
+
+    function rebuildUnitSelect() {
+      const visible = cards.filter(card => {
+        const stageOk = (curStage === 'ALL' || card.dataset.stage === curStage);
+        const topicOk = (curTopic === 'ALL' || card.dataset.topic === curTopic);
+        return stageOk && topicOk;
+      });
+      unitSelect.innerHTML = '';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = visible.length ? `단원 바로 열기 (${visible.length}권)…` : '등록된 단원 없음';
+      unitSelect.appendChild(ph);
+      visible.forEach(card => {
+        const opt = document.createElement('option');
+        opt.value = card.getAttribute('href');
+        const titleEl = card.querySelector('.title');
+        const shortTitle = titleEl ? titleEl.textContent.trim().slice(0, 18) : '';
+        opt.textContent = `${card.dataset.unit} · ${shortTitle}`;
+        unitSelect.appendChild(opt);
+      });
+    }
+
+    function applyFilters(scrollTop) {
+      let shown = 0;
+      cards.forEach(card => {
+        const stageOk = (curStage === 'ALL' || card.dataset.stage === curStage);
+        const topicOk = (curTopic === 'ALL' || card.dataset.topic === curTopic);
+        const show = stageOk && topicOk;
+        card.style.display = show ? 'block' : 'none';
+        if (show) shown++;
+      });
+      topicSelect.value = curTopic;
+      Array.from(topicRow.querySelectorAll('.tchip')).forEach(btn => {
+        const isAll = btn.textContent === 'Topic 전체';
+        btn.classList.toggle('active', (isAll && curTopic === 'ALL') || btn.textContent === curTopic);
+      });
+      const label = curTopic !== 'ALL' ? `${curTopic} · ${shown}권 표시 중` : (curStage !== 'ALL' ? `${curStage} · ${shown}권 표시 중` : `전체 ${shown}권 표시 중`);
+      countText.textContent = label;
+      rebuildUnitSelect();
+      if (scrollTop) {
+        const grid = document.getElementById('grid');
+        if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    stageChips.forEach(c => c.addEventListener('click', () => {
+      stageChips.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      curStage = c.dataset.stage;
+      curTopic = 'ALL';
+      rebuildTopicControls();
+      applyFilters(true);
     }));
+
+    topicSelect.addEventListener('change', () => {
+      curTopic = topicSelect.value;
+      applyFilters(true);
+    });
+
+    unitSelect.addEventListener('change', () => {
+      if (unitSelect.value) {
+        window.location.href = unitSelect.value;
+      }
+    });
+
+    toTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const hash = decodeURIComponent(location.hash || '').replace(/^#/, '');
+    if (hash) {
+      if (/^[KGS]\d*\.\d+$/.test(hash)) {
+        curStage = hash.split('.')[0];
+        curTopic = hash;
+        stageChips.forEach(x => x.classList.toggle('active', x.dataset.stage === curStage));
+      } else if (/^[KGS]\d*$/.test(hash)) {
+        curStage = hash;
+        stageChips.forEach(x => x.classList.toggle('active', x.dataset.stage === curStage));
+      }
+    }
+    rebuildTopicControls();
+    applyFilters(false);
   </script>
 </body>
 </html>

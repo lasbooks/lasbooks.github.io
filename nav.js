@@ -43,7 +43,13 @@
     '.lb-modal-grid .lb-sbtn.full{grid-column:1 / -1;}',
     /* Toast */
     '.lb-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:600;background:#102a46;color:#eef7ff;border:1px solid #4fc3f7;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.4);}',
-    '.lb-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}'
+    '.lb-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}',
+    /* Cliffhanger Next Episode Card inside Outro */
+    '.lb-next-hook{margin:14px auto 10px;padding:14px 16px;max-width:340px;background:rgba(13,30,52,0.88);border:1px solid rgba(79,195,247,0.48);border-radius:16px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}',
+    '.lb-next-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#4fc3f7;background:rgba(79,195,247,0.14);padding:3px 10px;border-radius:999px;margin-bottom:7px;}',
+    '.lb-next-q{font-size:16px;font-weight:800;color:#f1f8ff;line-height:1.38;margin:0 0 11px;word-break:keep-all;}',
+    '.lb-next-go{display:inline-block;padding:10px 20px;border-radius:999px;background:#4fc3f7;color:#061322;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(79,195,247,0.28);}',
+    '.lb-next-go:hover{filter:brightness(1.08);}'
   ].join('');
   document.head.appendChild(style);
 
@@ -270,9 +276,41 @@
         prevA.classList.remove('disabled');
       }
       if (curIdx >= 0 && curIdx < items.length - 1) {
-        nextA.href = items[curIdx + 1].href;
-        nextA.title = items[curIdx + 1].unit + ' ' + items[curIdx + 1].title;
+        var nextItem = items[curIdx + 1];
+        nextA.href = nextItem.href;
+        nextA.title = nextItem.unit + ' ' + nextItem.title;
         nextA.classList.remove('disabled');
+
+        // Inject Morning-Drama Cliffhanger Hook inside .slide.outro
+        var outro = document.querySelector('.slide.outro');
+        if (outro && !outro.querySelector('.lb-next-hook')) {
+          var hook = document.createElement('div');
+          hook.className = 'lb-next-hook';
+          var qText = nextItem.title.replace(/\s*$/, '');
+          hook.innerHTML =
+            '<div class="lb-next-tag">NEXT · ' + nextItem.unit + '</div>' +
+            '<p class="lb-next-q"></p>' +
+            '<a class="lb-next-go">다음 이야기 바로 보기 ›</a>';
+          hook.querySelector('.lb-next-q').textContent = '다음 궁금증: ' + qText;
+          hook.querySelector('.lb-next-go').href = nextItem.href;
+          var oldCta = outro.querySelector('.cta');
+          var oldByline = outro.querySelector('.byline');
+          var wrap = oldCta ? oldCta.parentNode : outro;
+          if (oldCta) {
+            oldCta.textContent = '카톡으로 받아보기';
+            oldCta.style.marginTop = '8px';
+            oldCta.style.padding = '9px 18px';
+            oldCta.style.fontSize = '12.5px';
+            oldCta.style.background = 'rgba(255,255,255,0.12)';
+            oldCta.style.color = '#d9ecf9';
+            oldCta.style.border = '1px solid rgba(158,195,223,0.4)';
+            wrap.insertBefore(hook, oldCta);
+          } else if (oldByline) {
+            wrap.insertBefore(hook, oldByline);
+          } else {
+            outro.appendChild(hook);
+          }
+        }
       }
 
       var topicMap = {};

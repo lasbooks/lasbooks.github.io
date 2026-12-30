@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "로마 신화에서는 '유피테르(Jupiter)'라고 불렀으며, 목성의 영어 이름도 여기서 왔어요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "고대 올림픽 경기는 왜 제우스에게 바쳐졌나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "올림피아에 세워진 거대한 제우스 신전 앞에서 4년마다 평화를 선포하고 공정한 실력을 겨루며 신에게 영광을 바치는 축제였기 때문이에요!"
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,20 +121,28 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 하늘과 땅을 주관하고 인간을 지키는 제우스"></section>
       <!-- 2. Body 1 -->
-      <section class="slide" style="background-image:url('./slides/01_zeus.jpg')">
+      <section class="slide" style="background-image:url('./slides/01_zeus_eagle.jpg')">
         <div class="head"><span class="code">K2.11.1 · 01/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">고대 그리스 신화에서 <em>하늘과 번개를 다스리는 최고의 신</em>, 바로 제우스예요!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Artemision Bronze · CC BY-SA 4.0</span></div>
+          <p class="sentence">하늘과 천둥을 다스리는 올림포스의 왕, <em>제우스</em>! 높이 날며 세상을 굽어보는 <em>독수리</em>가 그의 상징이에요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Eagle · Public domain</span></div>
         </div>
       </section>
       <!-- 3. Body 2 -->
@@ -132,11 +154,11 @@
         </div>
       </section>
       <!-- 4. Body 3 -->
-      <section class="slide" style="background-image:url('./slides/03_lightning.jpg')">
+      <section class="slide" style="background-image:url('./slides/03_lightning_real.jpg')">
         <div class="head"><span class="code">K2.11.1 · 03/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">하늘을 가르는 <em>번개와 천둥</em>은 제우스의 권위와 자연의 거대한 힘을 상징해요.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Bolt / Lightning · CC BY-SA 3.0</span></div>
+          <p class="sentence">밤하늘을 가르는 번쩍이는 <em>번개(벼락)</em>! 옛 사람들은 이 장엄한 자연 현상을 제우스의 힘으로 상상했죠.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Lightning · CC BY-SA 3.0</span></div>
         </div>
       </section>
       <!-- 5. Body 4 -->
@@ -164,15 +186,15 @@
         </div>
       </section>
       <!-- 8. Body 7 -->
-      <section class="slide" style="background-image:url('./slides/07_scales.jpg')">
+      <section class="slide" style="background-image:url('./slides/07_balance_real.jpg')">
         <div class="head"><span class="code">K2.11.1 · 07/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">고대인들은 제우스를 <em>손님과 약속, 정의를 지키는 신</em>으로 공경했답니다!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Scales of Justice · CC BY 3.0</span></div>
+          <p class="sentence">제우스는 힘센 왕일 뿐 아니라, 약속과 <em>정의의 천칭 저울</em>로 세상 질서를 지키는 수호자였답니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Wellcome Balance · CC BY 4.0</span></div>
         </div>
       </section>
       <!-- 9. Outro -->
-      <section class="slide outro" style="background-image:url('./slides/01_zeus.jpg')">
+      <section class="slide outro" style="background-image:url('./slides/05_temple_zeus.jpg')">
         <div>
           <div class="bar"></div>
           <h2 style="margin-top:16px">LASBOOK</h2>
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>제우스는 올림포스 산의 최고 신으로 하늘·번개·비바람과 세상의 질서를 관장해요.</li>
       <li>독수리·번개·신전·정의의 저울이 대표적인 상징이며, 손님 환대(크세니아)와 약속을 중시했어요.</li>
       <li>고대 그리스인들은 자연의 위대함과 인간의 도덕적 질서를 제우스 이야기로 이해했답니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 고대 올림픽 경기는 어느 신을 기리기 위해 열렸나요?</div>
       <div class="faq-a">바로 올림피아의 제우스 신전을 중심으로 제우스에게 바치는 제전으로 시작됐어요!</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 제우스의 로마 신화 이름은 무엇인가요?</div>
       <div class="faq-a">로마 신화에서는 &#x27;유피테르(Jupiter)&#x27;라고 불렀으며, 목성의 영어 이름도 여기서 왔어요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 고대 올림픽 경기는 왜 제우스에게 바쳐졌나요?</div>
+      <div class="faq-a">올림피아에 세워진 거대한 제우스 신전 앞에서 4년마다 평화를 선포하고 공정한 실력을 겨루며 신에게 영광을 바치는 축제였기 때문이에요!</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://kids.britannica.com/students/article/Greek-mythology/608505" target="_blank" rel="noopener">Britannica Kids — Greek Mythology &amp; Zeus</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

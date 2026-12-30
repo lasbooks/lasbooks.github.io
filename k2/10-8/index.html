@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "한자리에 몰리면 햇빛·물·양분을 두고 서로 경쟁하고 병충해에도 약해지기 때문에 멀리 흩어져야 해요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "단풍나무 씨앗은 왜 빙글빙글 돌면서 떨어지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한쪽에만 달린 얇은 날개 덕분에 공기 저항을 받아 헬리콥터 프로펠러처럼 회전해요. 천천히 오래 떠 있을수록 바람을 타고 어미나무에서 더 멀리 날아갈 수 있답니다."
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,11 +121,19 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 식물은 살아남기 위해 어떻게 씨를 퍼뜨릴까요?"></section>
@@ -156,19 +178,19 @@
         </div>
       </section>
       <!-- 7. Body 6 -->
-      <section class="slide" style="background-image:url('./slides/06_poppy_seed.jpg')">
+      <section class="slide" style="background-image:url('./slides/06_poppy_seed_real.jpg')">
         <div class="head"><span class="code">K2.10.8 · 06/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence"><em>양귀비 씨방</em>은 바람에 흔들릴 때마다 작은 구멍으로 씨앗을 솔솔 흩뿌려요.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Poppy Seed Pod · CC BY-SA 3.0</span></div>
+          <p class="sentence">까맣고 자잘한 <em>양귀비 씨앗</em>들! 바람에 씨방이 흔들릴 때마다 작은 구멍으로 씨앗이 후두둑 흩뿌려집니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Papaver somniferum seeds · SaatPilot (CC BY-SA)</span></div>
         </div>
       </section>
       <!-- 8. Body 7 -->
-      <section class="slide" style="background-image:url('./slides/07_fluff.jpg')">
+      <section class="slide" style="background-image:url('./slides/07_reeds_real.jpg')">
         <div class="head"><span class="code">K2.10.8 · 07/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
-          <p class="sentence">세상 곳곳으로 흩어지는 <em>작은 씨앗의 모험</em> 덕분에 지구는 오늘도 푸르답니다!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Fluff · CC BY 2.0</span></div>
+          <p class="sentence">가을바람에 흩날리는 <em>갈대와 억새 씨앗</em>! 깃털처럼 가벼운 솜털을 달고 멀리까지 여행을 떠납니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Phragmites australis seed heads · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 9. Outro -->
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>식물은 바람·물·동물의 털·먹고 배설하기·자체 폭발 등 다채로운 씨앗 전파 전략을 써요.</li>
       <li>단풍날개·민들레 솜털·코코넛 부력·우엉 갈고리는 자연이 만든 뛰어난 공학 설계예요.</li>
       <li>멀리 퍼질수록 부모와 햇빛·물을 다투지 않아 새로운 숲과 초원이 넓게 펼쳐진답니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. ‘벨크로(찍찍이)’ 발명품은 어떤 식물에서 영감을 얻었나요?</div>
       <div class="faq-a">동물의 털과 바지에 찰싹 달라붙는 우엉(도깨비바늘) 열매의 작은 갈고리 구조에서 아이디어를 얻었어요!</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 식물은 왜 한곳에 씨앗을 다 떨어뜨리지 않나요?</div>
       <div class="faq-a">한자리에 몰리면 햇빛·물·양분을 두고 서로 경쟁하고 병충해에도 약해지기 때문에 멀리 흩어져야 해요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 단풍나무 씨앗은 왜 빙글빙글 돌면서 떨어지나요?</div>
+      <div class="faq-a">한쪽에만 달린 얇은 날개 덕분에 공기 저항을 받아 헬리콥터 프로펠러처럼 회전해요. 천천히 오래 떠 있을수록 바람을 타고 어미나무에서 더 멀리 날아갈 수 있답니다.</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://www.kew.org/read-and-watch/what-is-a-seed" target="_blank" rel="noopener">Kew (2025) — Seed Dispersal Strategies</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

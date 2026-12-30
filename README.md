@@ -1,6 +1,6 @@
 # lasbooks.github.io
 
-라스북 롯데마트 안산점 K·G·S 인문수학 카드뉴스 & 안내 페이지
+라스북 롯데마트 안산점 K·G·S 인문수학 스토리북 & 안내 페이지
 
 - 홈: https://lasbooks.github.io/
 - K2.1.1: https://lasbooks.github.io/k2/1-1/

@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "NASA 자료 기준 약 44억 년 전쯤 지구가 식고 비가 내리면서 첫 원시 바다가 형성된 것으로 추정해요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "태초의 지구에는 정말 지금처럼 산소가 없었나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네! 약 45억 년 전 갓 태어난 지구 대기에는 이산화탄소·질소·수증기가 대부분이었고, 자유 산소는 거의 없었습니다. 오늘날 우리가 숨 쉬는 산소는 수십억 년 뒤 광합성 생물이 등장해 만들어 낸 선물입니다."
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,11 +121,19 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 태초에 지구는 어떤 모습이었을까요?"></section>
@@ -124,7 +146,7 @@
         </div>
       </section>
       <!-- 3. Body 2 -->
-      <section class="slide" style="background-image:url('./slides/02_volcano.jpg')">
+      <section class="slide" style="background-image:url('./slides/02_volcano_real.jpg')">
         <div class="head"><span class="code">K2.5.1 · 02/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence">화산이 쉴 새 없이 폭발하며 수증기와 이산화탄소를 하늘 높이 뿜어냈답니다.</p>
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>태초의 지구(약 45~40억 년 전)는 마그마와 잦은 화산 폭발, 운석 충돌이 가득한 뜨거운 행성이었어요.</li>
       <li>화산이 뿜은 수증기가 비로 내려 약 44억 년 전 무렵부터 원시 바다가 만들어지기 시작했어요.</li>
       <li>아직 숲도 꽃도 없는 붉고 검은 암석 세계였지만, 이 뜨거운 바다에서 최초의 생명이 준비됐답니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 태초의 지구에도 푸른 하늘과 나무가 있었나요?</div>
       <div class="faq-a">아니요! 산소도 식물도 거의 없던 시절이라 화산 가스가 가득한 하늘 아래 뜨거운 바다와 검은 바위만 있었어요.</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 원시 바다는 언제쯤 생겼을까요?</div>
       <div class="faq-a">NASA 자료 기준 약 44억 년 전쯤 지구가 식고 비가 내리면서 첫 원시 바다가 형성된 것으로 추정해요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 태초의 지구에는 정말 지금처럼 산소가 없었나요?</div>
+      <div class="faq-a">네! 약 45억 년 전 갓 태어난 지구 대기에는 이산화탄소·질소·수증기가 대부분이었고, 자유 산소는 거의 없었습니다. 오늘날 우리가 숨 쉬는 산소는 수십억 년 뒤 광합성 생물이 등장해 만들어 낸 선물입니다.</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://assets.science.nasa.gov/content/dam/science/psd/astrobiology/nai-annual-reports/nai_ar_2019-2021mar03-100dpi.pdf" target="_blank" rel="noopener">NASA Astrobiology Institute Annual Report</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

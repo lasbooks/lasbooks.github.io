@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "물이 부력으로 몸을 가볍게 떠받쳐 주기 때문에 땅 위 나무처럼 무거운 줄기가 필요 없어요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "미역이나 다시마도 육상 식물과 같은 식물인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "엄밀히는 잎·줄기·뿌리가 분화되지 않은 조류(해조류)로 분류하지만, 햇빛을 받아 광합성으로 에너지를 만든다는 점에서는 육상 식물의 먼 친척입니다."
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,11 +121,19 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 식물은 물속에서 태어났어요"></section>
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>육상 식물(유배식물)은 민물 녹조류 중 윤조류(차축조류) 계통에서 진화했어요.</li>
       <li>물속은 수분 걱정이 없고 부력이 몸을 받쳐 줘 초기 광합성 생물이 번성하기 이상적이었어요.</li>
       <li>약 10억 년 이상 전부터 녹조류·홍조류가 바다와 민물 생태계를 풍성하게 채웠답니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 미역과 다시마도 나무와 같은 육상 식물 조상인가요?</div>
       <div class="faq-a">육상 식물과 가장 가까운 친척은 바다 미역(갈조류)이 아니라 민물에 사는 윤조류(해캄 등 녹조류 계통)예요.</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 바닷속 식물은 왜 굵은 줄기가 없나요?</div>
       <div class="faq-a">물이 부력으로 몸을 가볍게 떠받쳐 주기 때문에 땅 위 나무처럼 무거운 줄기가 필요 없어요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 미역이나 다시마도 육상 식물과 같은 식물인가요?</div>
+      <div class="faq-a">엄밀히는 잎·줄기·뿌리가 분화되지 않은 조류(해조류)로 분류하지만, 햇빛을 받아 광합성으로 에너지를 만든다는 점에서는 육상 식물의 먼 친척입니다.</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://ucmp.berkeley.edu/greenalgae/charophyta/charophyta.html" target="_blank" rel="noopener">UCMP Berkeley — Charophytes (Green Algae)</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

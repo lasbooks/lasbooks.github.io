@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>라스북 롯데마트 안산점 | K·G·S 카드뉴스 아카이브</title>
+  <meta name="description" content="이야기로 만나는 인문수학 — 라스북 롯데마트 안산점 K2~K7 카드뉴스 모음" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="라스북 롯데마트 안산점 · K2~K7 카드뉴스" />
+  <meta property="og:description" content="자연에서 시작해 수학·과학·인문학으로 이어지는 이야기 카드뉴스" />
+  <meta property="og:image" content="https://lasbooks.github.io/k2/1-1/cover.jpg" />
+  <style>
+    :root { --bg:#07111f; --card:#0e1c30; --line:#1d324d; --text:#eef7ff; --muted:#9ec3df; --accent:#4fc3f7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; line-height:1.5; min-height:100vh; }
+    header { max-width:960px; margin:0 auto; padding:40px 20px 24px; }
+    .brand { display:flex; align-items:center; gap:10px; font-size:13px; letter-spacing:.12em; font-weight:700; color:var(--accent); }
+    .brand::before { content:""; width:28px; height:3px; background:var(--accent); border-radius:2px; }
+    h1 { font-size:28px; margin-top:12px; letter-spacing:-.02em; }
+    .sub { color:var(--muted); margin-top:6px; font-size:15px; }
+    .filters { max-width:960px; margin:0 auto; padding:0 20px 20px; display:flex; gap:8px; flex-wrap:wrap; }
+    .chip { border:1px solid var(--line); background:transparent; color:var(--muted); padding:7px 14px; border-radius:999px; font-size:13px; font-weight:600; cursor:pointer; }
+    .chip.active, .chip:hover { background:var(--accent); color:#061322; border-color:var(--accent); }
+    main { max-width:960px; margin:0 auto; padding:0 20px 64px; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+    .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; transition:transform .18s ease,border-color .18s ease; }
+    .card:hover { transform:translateY(-3px); border-color:var(--accent); }
+    .thumb { aspect-ratio:4/5; width:100%; object-fit:cover; display:block; background:#030811; }
+    .meta { padding:14px 16px 16px; }
+    .tag { display:inline-block; font-size:11px; font-weight:700; color:#061322; background:var(--accent); padding:3px 9px; border-radius:999px; margin-bottom:8px; }
+    .title { font-size:17px; font-weight:700; letter-spacing:-.01em; }
+    .desc { font-size:13px; color:var(--muted); margin-top:4px; }
+    footer { max-width:960px; margin:0 auto; padding:24px 20px 48px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    footer a { color:var(--accent); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">LASBOOK ANSAN</div>
+    <h1>라스북 인문수학 카드뉴스</h1>
+    <p class="sub">이야기로 만나는 인문수학 · 롯데마트 안산점 2층</p>
+  </header>
+  <nav class="filters" aria-label="단계 필터">
+    <button class="chip active" data-stage="ALL">전체</button>
+    <button class="chip" data-stage="K2">K2</button>
+    <button class="chip" data-stage="K3">K3</button>
+    <button class="chip" data-stage="K4">K4</button>
+    <button class="chip" data-stage="K5">K5</button>
+    <button class="chip" data-stage="K6">K6</button>
+    <button class="chip" data-stage="K7">K7</button>
+    <button class="chip" data-stage="G">G 시리즈</button>
+    <button class="chip" data-stage="S">S 시리즈</button>
+  </nav>
+  <main id="grid">
+    <a class="card" data-stage="K2" href="./k2/1-1/">
+      <img class="thumb" src="./k2/1-1/cover.jpg" alt="K2.1.1 빅뱅으로 알아보는 우주 탄생 이야기" />
+      <div class="meta">
+        <span class="tag">K2.1.1 · 라스북</span>
+        <div class="title">빅뱅으로 알아보는 우주 탄생 이야기</div>
+        <div class="desc">2026.12.30 · 총 9장</div>
+      </div>
+    </a>
+  </main>
+  <footer>
+    <span>경기도 안산시 상록구 항가울로 422, 롯데마트 안산점 2층</span>
+    <a href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">오픈채팅방 바로가기</a>
+  </footer>
+  <script>
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      const st = c.dataset.stage;
+      cards.forEach(card => {
+        card.style.display = (st === 'ALL' || card.dataset.stage === st) ? 'block' : 'none';
+      });
+    }));
+  </script>
+</body>
+</html>

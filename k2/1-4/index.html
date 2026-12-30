@@ -59,6 +59,41 @@
       }
     ]
   }
+  
+    let tStartX = 0, tStartY = 0, tDx = 0, tLock = null;
+    const _v = document.getElementById('viewer') || document.getElementById('sec-viewer');
+    if (_v) {
+      _v.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) return;
+        tStartX = e.touches[0].clientX; tStartY = e.touches[0].clientY; tDx = 0; tLock = null;
+        if (typeof track !== 'undefined') track.style.transition = 'none';
+      }, { passive: true });
+      _v.addEventListener('touchmove', e => {
+        if (e.touches.length !== 1) return;
+        const mx = e.touches[0].clientX - tStartX;
+        const my = e.touches[0].clientY - tStartY;
+        if (tLock === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+          tLock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+        }
+        if (tLock === 'x') {
+          e.preventDefault();
+          tDx = mx;
+          if (typeof track !== 'undefined' && typeof idx !== 'undefined') {
+            track.style.transform = `translateX(calc(-${idx * 100}% + ${tDx}px))`;
+          }
+        }
+      }, { passive: false });
+      _v.addEventListener('touchend', () => {
+        if (tLock === 'x' && typeof go === 'function' && typeof idx !== 'undefined') {
+          if (tDx < -42) go(idx + 1);
+          else if (tDx > 42) go(idx - 1);
+          else go(idx);
+        }
+        tLock = null; tDx = 0;
+      }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
   </script>
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
@@ -105,14 +140,34 @@
     .seo-box .faq-a { color:var(--muted); font-size:13px; }
     .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
     .deep-link:hover { background:var(--accent); color:#061322; }
+  
+    html { scroll-behavior: smooth; }
+    #sec-viewer { width: 100%; max-width: 440px; }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top: 96px; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div id="sec-viewer"><div class="viewer" id="viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 지구는 어떻게 태어났을까요?"></section>
@@ -189,14 +244,15 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>지구는 약 45억 년 전 태양 주위를 돌던 가스와 먼지가 중력으로 뭉쳐 태어났어요.</li>
       <li>뜨겁게 녹은 상태에서 무거운 철·니켈은 핵으로, 가벼운 암석은 맨틀과 지각으로 나뉘었어요.</li>
       <li>내핵 온도 약 5,400℃, 얇은 지각은 여러 판으로 나뉘어 지금도 움직이고 있어요.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 지구는 언제, 어떻게 만들어졌나요?</div>
       <div class="faq-a">NASA 기준 약 45억 년 전, 젊은 태양 주위를 돌던 가스와 먼지가 중력으로 계속 부딪혀 뭉치는 강착(accretion) 과정을 거쳐 태양에서 세 번째 행성으로 태어났습니다.</div>
@@ -211,7 +267,7 @@
     </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://science.nasa.gov/earth/facts/" target="_blank" rel="noopener">NASA Science — Facts About Earth</a></li>

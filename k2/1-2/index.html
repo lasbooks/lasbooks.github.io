@@ -59,6 +59,7 @@
       }
     ]
   }
+      document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
   </script>
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
@@ -105,14 +106,34 @@
     .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
     .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
     .sources a { color:var(--accent); word-break:break-all; }
+  
+    html { scroll-behavior: smooth; }
+    #sec-viewer { width: 100%; max-width: 440px; }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top: 96px; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div id="sec-viewer"><div class="viewer" id="viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: K2.1.2 우주에는 무엇이 살고 있을까요?"></section>
@@ -189,14 +210,15 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>NASA가 공식 확인한 태양계 밖 외계행성은 6,000개가 넘어요.</li>
       <li>화성, 유로파, 엔셀라두스처럼 물이 있었거나 얼음 아래 바다가 있는 천체가 주목받고 있어요.</li>
       <li>지구 심해 열수구나 물곰 같은 극한 생물을 보면 아직 확인되지 않은 우주 생명체 탐사가 계속 이어질 이유가 분명합니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 태양계 밖에서 확인된 외계행성은 얼마나 되나요?</div>
       <div class="faq-a">NASA 기준 2025년 9월 6,000개를 돌파했고, 현재 6,300개 이상이 확인되어 계속 늘고 있어요.</div>
@@ -211,7 +233,7 @@
     </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noopener">NASA Exoplanets (6,000+ confirmed exoplanets)</a></li>

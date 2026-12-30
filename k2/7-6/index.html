@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "네안데르탈인은 묶어 입는 헐거운 옷이 많았고, 현생 인류는 뼈바늘로 찬바람이 안 들어오게 꼭 맞게 꿰맸어요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "인류는 왜 다른 동물과 달리 옷을 만들어 입게 되었나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "털이 적어 체온을 유지하기 어려웠고, 아프리카를 떠나 추운 북쪽 지역으로 이동하면서 추위와 자외선으로부터 몸을 보호해야 했습니다. 뼈바늘과 가죽을 이용해 옷을 지으며 생존 범위가 넓어졌습니다."
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,11 +121,19 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 인류는 왜 옷을 만들어 입었을까요?"></section>
@@ -140,19 +162,19 @@
         </div>
       </section>
       <!-- 5. Body 4 -->
-      <section class="slide" style="background-image:url('./slides/04_needle.jpg')">
+      <section class="slide" style="background-image:url('./slides/04_needle_real.jpg')">
         <div class="head"><span class="code">K2.7.6 · 04/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence">현생 인류(<em>호모 사피엔스</em>)는 <em>뼈바늘</em>을 만들어 몸에 꼭 맞는 옷을 정교하게 꿰맸어요!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Needle · CC BY-SA 3.0</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Sewing needle and thread · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 6. Body 5 -->
-      <section class="slide" style="background-image:url('./slides/05_cotton.jpg')">
+      <section class="slide" style="background-image:url('./slides/05_cotton_real.jpg')">
         <div class="head"><span class="code">K2.7.6 · 05/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence">시간이 지나며 인류는 아마·목화 같은 <em>식물 섬유</em>로 가볍고 통풍 잘되는 옷감을 짰죠.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Cotton · CC BY-SA 3.0</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Cotton boll · Michael Bass-Deschenes, CC BY 2.0</span></div>
         </div>
       </section>
       <!-- 7. Body 6 -->
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>스미소니언 자료 기준 약 160만 년 전 체모가 줄어든 뒤, 추운 지역으로 퍼지며 옷이 꼭 필요해졌어요.</li>
       <li>네안데르탈인은 긁개·송곳으로 헐거운 가죽옷을 입었고, 현생 인류는 뼈바늘로 맞춘 옷을 만들었어요.</li>
       <li>이후 직조와 염색이 발전하면서 옷은 생존 도구에서 문화·아름다움·정체성으로 넓어졌답니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. 오래된 옷은 썩어서 없는데 어떻게 입었는지 아나요?</div>
       <div class="faq-a">천·가죽은 사라져도 당시 쓰던 &#x27;돌 긁개&#x27;, &#x27;송곳&#x27;, &#x27;뼈바늘&#x27; 같은 도구 유물이 유적에서 발견되기 때문이에요.</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 네안데르탈인과 현생 인류의 옷은 뭐가 달랐나요?</div>
       <div class="faq-a">네안데르탈인은 묶어 입는 헐거운 옷이 많았고, 현생 인류는 뼈바늘로 찬바람이 안 들어오게 꼭 맞게 꿰맸어요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 인류는 왜 다른 동물과 달리 옷을 만들어 입게 되었나요?</div>
+      <div class="faq-a">털이 적어 체온을 유지하기 어려웠고, 아프리카를 떠나 추운 북쪽 지역으로 이동하면서 추위와 자외선으로부터 몸을 보호해야 했습니다. 뼈바늘과 가죽을 이용해 옷을 지으며 생존 범위가 넓어졌습니다.</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://humanorigins.si.edu/evidence/human-fossils/species/homo-neanderthalensis" target="_blank" rel="noopener">Smithsonian — Neanderthal &amp; Modern Clothing</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

@@ -102,11 +102,27 @@
     var et = encodeURIComponent(d.title);
     var full = encodeURIComponent(d.title + ' — ' + d.url);
     return {
+      threads: 'https://www.threads.net/intent/post?text=' + full,
       naver: 'https://share.naver.com/web/shareView?url=' + eu + '&title=' + et,
       band: 'https://band.us/plugin/share?body=' + full + '&route=' + eu,
       x: 'https://twitter.com/intent/tweet?text=' + et + '&url=' + eu,
       fb: 'https://www.facebook.com/sharer/sharer.php?u=' + eu
     };
+  }
+
+  function shareInstagram() {
+    var d = getShareData();
+    var text = d.title + '\n' + d.url;
+    if (navigator.share) {
+      navigator.share({ title: d.title, text: d.text, url: d.url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        copyLink(text);
+        showToast('제목+링크를 복사했어요! 인스타에 붙여넣어 보세요 ✨');
+      });
+    } else {
+      copyLink(text);
+      showToast('제목+링크를 복사했어요! 인스타에 붙여넣어 보세요 ✨');
+    }
   }
 
   // Build share modal (fallback / desktop)
@@ -122,6 +138,8 @@
       '<div class="lb-modal-sub" id="lbShareModalSub"></div>' +
       '<div class="lb-modal-grid">' +
         '<button type="button" class="lb-sbtn primary full" id="lbModalCopy">🔗 링크 복사하기 (카톡·문자 붙여넣기)</button>' +
+        '<a class="lb-sbtn" id="lbModalThreads" target="_blank" rel="noopener">스레드</a>' +
+        '<button type="button" class="lb-sbtn" id="lbModalIg">인스타그램</button>' +
         '<a class="lb-sbtn" id="lbModalNaver" target="_blank" rel="noopener">네이버 블로그</a>' +
         '<a class="lb-sbtn" id="lbModalBand" target="_blank" rel="noopener">밴드</a>' +
         '<a class="lb-sbtn" id="lbModalX" target="_blank" rel="noopener">X (트위터)</a>' +
@@ -134,6 +152,7 @@
     var d = getShareData();
     var u = snsUrls(d);
     document.getElementById('lbShareModalSub').textContent = d.title + '\n' + d.url;
+    document.getElementById('lbModalThreads').href = u.threads;
     document.getElementById('lbModalNaver').href = u.naver;
     document.getElementById('lbModalBand').href = u.band;
     document.getElementById('lbModalX').href = u.x;
@@ -143,6 +162,10 @@
   function closeModal() { modalBg.classList.remove('open'); }
   modalBg.addEventListener('click', function (e) { if (e.target === modalBg) closeModal(); });
   modalBg.querySelector('.lb-modal-close').addEventListener('click', closeModal);
+  document.getElementById('lbModalIg').addEventListener('click', function () {
+    closeModal();
+    shareInstagram();
+  });
   document.getElementById('lbModalCopy').addEventListener('click', function () {
     copyLink(getShareData().url);
     closeModal();
@@ -206,6 +229,8 @@
       '<div class="lb-share-btns">' +
         '<button type="button" class="lb-sbtn primary" id="lbBarShare">공유하기</button>' +
         '<button type="button" class="lb-sbtn" id="lbBarCopy">링크 복사</button>' +
+        '<a class="lb-sbtn" href="' + u0.threads + '" target="_blank" rel="noopener">스레드</a>' +
+        '<button type="button" class="lb-sbtn" id="lbBarIg">인스타</button>' +
         '<a class="lb-sbtn" href="' + u0.naver + '" target="_blank" rel="noopener">네이버</a>' +
         '<a class="lb-sbtn" href="' + u0.band + '" target="_blank" rel="noopener">밴드</a>' +
         '<a class="lb-sbtn" href="' + u0.x + '" target="_blank" rel="noopener">X</a>' +
@@ -214,6 +239,7 @@
     viewer.parentNode.insertBefore(sbar, viewer.nextSibling);
     document.getElementById('lbBarShare').addEventListener('click', triggerShare);
     document.getElementById('lbBarCopy').addEventListener('click', function () { copyLink(getShareData().url); });
+    document.getElementById('lbBarIg').addEventListener('click', shareInstagram);
   }
 
   // Catalog dropdown population

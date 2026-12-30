@@ -53,6 +53,14 @@
             "@type": "Answer",
             "text": "서로 돕고 배려하는 공동체 안에서, 각자의 생각과 도전을 존중해 주는 균형이 가장 건강한 미래예요."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "왜 밀 농사 문화권에서 개인주의와 자유가 더 발달했다고 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "심리학자 토마스 탈헬름(2014, Science)의 연구에 따르면 밀은 벼에 비해 필요한 노동력과 공동 관개 시설 의존도가 낮아 가정 단위로 농사짓기 쉬웠습니다. 물론 지리·종교·상업 등 복합적 요인이 함께 작용하므로 하나의 절대 법칙은 아닙니다."
+          }
         }
       ]
     }
@@ -62,9 +70,15 @@
   <style>
     :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
-    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
     .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
@@ -107,36 +121,44 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a href="../../">← 전체 목록</a>
-    <span id="counter">1 / 9</span>
-  </div>
-  <div class="viewer" id="viewer">
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    <nav class="jumpmenu" aria-label="섹션 바로가기">
+      <a href="#sec-viewer">📖 스토리</a>
+      <a href="#sec-summary">💡 요약</a>
+      <a href="#sec-faq">❓ FAQ</a>
+      <a href="#sec-sources">📚 출처</a>
+    </nav>
+  </header>
+  <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
       <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 빵을 먹는 사람들에게 자유는 왜 중요했을까요?"></section>
       <!-- 2. Body 1 -->
-      <section class="slide" style="background-image:url('./slides/01_open_field.jpg')">
+      <section class="slide" style="background-image:url('./slides/01_open_field_real.jpg')">
         <div class="head"><span class="code">K2.8.8 · 01/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence">빗물로 짓는 넓은 <em>밀밭</em>은 이웃의 물길에 크게 매이지 않아 <em>독립적으로</em> 농사짓기 좋았어요.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Open Field · CC BY-SA 4.0</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Green hilly plains · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 3. Body 2 -->
-      <section class="slide" style="background-image:url('./slides/02_acropolis.jpg')">
+      <section class="slide" style="background-image:url('./slides/02_acropolis_real.jpg')">
         <div class="head"><span class="code">K2.8.8 · 02/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence">지중해와 유럽의 도시 광장에선 시민들이 모여 <em>자유롭게 토론하고 규칙</em>을 만들었죠.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Acropolis Athens · CC BY-SA 3.0</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Acropolis of Athens · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 4. Body 3 -->
-      <section class="slide" style="background-image:url('./slides/03_mediterranean.jpg')">
+      <section class="slide" style="background-image:url('./slides/03_mediterranean_real.jpg')">
         <div class="head"><span class="code">K2.8.8 · 03/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence"><em>바다를 건너는 무역</em>은 낯선 문화와 새로운 생각을 만나는 모험심을 길러 주었답니다.</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Mediterranean Sea · Public domain</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Aegean Sea, Naxos Island, Greece · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 5. Body 4 -->
@@ -164,11 +186,11 @@
         </div>
       </section>
       <!-- 8. Body 7 -->
-      <section class="slide" style="background-image:url('./slides/07_freedom.jpg')">
+      <section class="slide" style="background-image:url('./slides/07_freedom_real.jpg')">
         <div class="head"><span class="code">K2.8.8 · 07/07</span><span class="wm">LASBOOK</span></div>
         <div class="copy">
           <p class="sentence"><em>밥의 공동체와 빵의 자유</em>, 두 가지 지혜가 조화를 이룰 때 가장 아름다운 세상이 열립니다!</p>
-          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Freedom · CC BY 2.0</span></div>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Bird soaring in open sky · Wikimedia Commons</span></div>
         </div>
       </section>
       <!-- 9. Outro -->
@@ -188,14 +210,14 @@
     <div class="dots" id="dots"></div>
     <button class="btn" id="next">다음</button>
   </div>
-  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
     <h3>💡 3줄 핵심 요약</h3>
     <ul>
       <li>Science(2014) 연구는 밀농사처럼 독립성이 높은 환경이 분석적 사고·개인주의·혁신과 연관될 수 있음을 시사했어요.</li>
       <li>지중해 교역·광장 토론·인쇄술이 어우러져 개인의 선택, 탐구, 자유의 가치가 깊게 뿌리내렸어요.</li>
       <li>오늘날엔 &#x27;공동체의 따뜻함&#x27;과 &#x27;개인의 자유&#x27;가 서로 보완할 때 더 현명하고 행복한 사회가 됩니다.</li>
     </ul>
-    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
     <div class="faq-item">
       <div class="faq-q">Q. ‘밥 문화=좋음’이나 ‘빵 문화=좋음’ 중 하나가 맞나요?</div>
       <div class="faq-a">아니요! 둘 다 각자의 환경에서 살아남기 위해 만들어 낸 훌륭한 지혜예요. 장점을 서로 배우는 게 중요해요.</div>
@@ -204,9 +226,13 @@
       <div class="faq-q">Q. 우리 삶에서는 공동체와 자유를 어떻게 조화시킬까요?</div>
       <div class="faq-a">서로 돕고 배려하는 공동체 안에서, 각자의 생각과 도전을 존중해 주는 균형이 가장 건강한 미래예요.</div>
     </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 왜 밀 농사 문화권에서 개인주의와 자유가 더 발달했다고 보나요?</div>
+      <div class="faq-a">심리학자 토마스 탈헬름(2014, Science)의 연구에 따르면 밀은 벼에 비해 필요한 노동력과 공동 관개 시설 의존도가 낮아 가정 단위로 농사짓기 쉬웠습니다. 물론 지리·종교·상업 등 복합적 요인이 함께 작용하므로 하나의 절대 법칙은 아닙니다.</div>
+    </div>
     <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
   </article>
-  <details class="sources">
+  <details class="sources" id="sec-sources">
     <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
     <ul>
       <li><a href="https://www.science.org/doi/10.1126/science.1253815" target="_blank" rel="noopener">Science (2014) — Henrich: Rice, Psychology &amp; Innovation</a></li>
@@ -247,12 +273,44 @@
     prev.onclick = () => go(idx - 1);
     next.onclick = () => go(idx + 1);
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
-    const viewer = document.getElementById('viewer');
-    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
-    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
-    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
     viewer.addEventListener('pointerup', endDrag);
     viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
     go(0);
   </script>
 </body>

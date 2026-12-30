@@ -9,22 +9,158 @@
   style.textContent = [
     '.lb-gnav{position:sticky;top:0;z-index:200;width:100%;background:rgba(7,17,31,0.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1d324d;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;}',
     '.lb-gnav-inner{max-width:520px;margin:0 auto;padding:8px 10px 9px;display:flex;flex-direction:column;gap:6px;}',
-    '.lb-gnav-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;}',
+    '.lb-gnav-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;}',
     '.lb-gnav-home{color:#4fc3f7;text-decoration:none;font-weight:700;white-space:nowrap;}',
     '.lb-gnav-home:hover{text-decoration:underline;}',
-    '.lb-gnav-arrows{display:flex;align-items:center;gap:6px;}',
-    '.lb-gnav-arr{background:#0e1c30;color:#eef7ff;border:1px solid #1d324d;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;}',
+    '.lb-gnav-arrows{display:flex;align-items:center;gap:5px;}',
+    '.lb-gnav-arr{background:#0e1c30;color:#eef7ff;border:1px solid #1d324d;border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;}',
     '.lb-gnav-arr.disabled{opacity:.35;pointer-events:none;}',
     '.lb-gnav-arr:hover{border-color:#4fc3f7;color:#4fc3f7;}',
-    '.lb-gnav-count{color:#9ec3df;font-weight:700;font-variant-numeric:tabular-nums;margin-left:4px;white-space:nowrap;}',
+    '.lb-gnav-share{background:rgba(79,195,247,0.14);color:#7dd3fc;border:1px solid rgba(79,195,247,0.5);border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}',
+    '.lb-gnav-share:hover{background:#4fc3f7;color:#061322;}',
+    '.lb-gnav-count{color:#9ec3df;font-weight:700;font-variant-numeric:tabular-nums;margin-left:2px;white-space:nowrap;}',
     '.lb-gnav-row{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;}',
     '.lb-gnav-sel{flex:1;min-width:0;background:#0e1c30;color:#eef7ff;border:1px solid #1d324d;border-radius:9px;padding:7px 24px 7px 9px;font-size:12.5px;font-weight:600;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#9ec3df 50%),linear-gradient(135deg,#9ec3df 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4.5px 4.5px,4.5px 4.5px;background-repeat:no-repeat;}',
     '.lb-gnav-sel:focus{outline:none;border-color:#4fc3f7;}',
-    '.lb-gnav-sel.topic{flex:0 0 38%;}'
+    '.lb-gnav-sel.topic{flex:0 0 38%;}',
+    /* Inline share bar under viewer */
+    '.lb-share-bar{width:100%;max-width:440px;margin:14px auto 6px;padding:12px 12px;background:#0c192c;border:1px solid #1d324d;border-radius:14px;display:flex;flex-direction:column;gap:9px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;}',
+    '.lb-share-label{font-size:12.5px;color:#b9d4ea;font-weight:700;text-align:center;}',
+    '.lb-share-btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;}',
+    '.lb-sbtn{flex:1 1 auto;min-width:64px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px;border-radius:10px;border:1px solid #1f3959;background:#10223b;color:#eef7ff;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;}',
+    '.lb-sbtn.primary{background:#4fc3f7;color:#061322;border-color:#4fc3f7;}',
+    '.lb-sbtn:hover{filter:brightness(1.1);}',
+    /* Share modal */
+    '.lb-modal-bg{position:fixed;inset:0;z-index:500;background:rgba(3,9,18,0.72);display:none;align-items:flex-end;justify-content:center;padding:12px;box-sizing:border-box;}',
+    '.lb-modal-bg.open{display:flex;}',
+    '.lb-modal{width:100%;max-width:440px;background:#0d1c31;border:1px solid #234166;border-radius:18px;padding:18px 16px 16px;color:#eef7ff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;box-shadow:0 16px 40px rgba(0,0,0,0.45);}',
+    '.lb-modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}',
+    '.lb-modal-title{font-size:15px;font-weight:800;}',
+    '.lb-modal-close{background:none;border:none;color:#9ec3df;font-size:20px;cursor:pointer;padding:2px 6px;}',
+    '.lb-modal-sub{font-size:12px;color:#9ec3df;margin-bottom:12px;line-height:1.45;word-break:break-all;}',
+    '.lb-modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}',
+    '.lb-modal-grid .lb-sbtn{padding:11px 10px;font-size:13px;}',
+    '.lb-modal-grid .lb-sbtn.full{grid-column:1 / -1;}',
+    /* Toast */
+    '.lb-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:600;background:#102a46;color:#eef7ff;border:1px solid #4fc3f7;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.4);}',
+    '.lb-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}'
   ].join('');
   document.head.appendChild(style);
 
-  // Build bar DOM
+  // Share metadata helper
+  function getMeta(sel) {
+    var el = document.querySelector(sel);
+    return el ? (el.getAttribute('content') || el.getAttribute('href') || '').trim() : '';
+  }
+  function getShareData() {
+    var url = getMeta('link[rel="canonical"]') || location.href.split('#')[0];
+    var title = getMeta('meta[property="og:title"]') || document.title || '라스북 인문수학 스토리북';
+    var text = getMeta('meta[property="og:description"]') || '자연에서 시작해 수학·과학·인문학으로 이어지는 이야기';
+    return { url: url, title: title, text: text };
+  }
+
+  // Toast
+  var toast = document.createElement('div');
+  toast.className = 'lb-toast';
+  document.body.appendChild(toast);
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+  }
+
+  function copyLink(url) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('링크를 복사했어요! 카톡에 붙여넣어 보세요 ✨');
+      }).catch(function () { fallbackCopy(url); });
+    } else {
+      fallbackCopy(url);
+    }
+  }
+  function fallbackCopy(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('링크를 복사했어요! 카톡에 붙여넣어 보세요 ✨');
+    } catch (e) {
+      showToast('주소창의 링크를 복사해 주세요');
+    }
+    ta.remove();
+  }
+
+  function snsUrls(d) {
+    var eu = encodeURIComponent(d.url);
+    var et = encodeURIComponent(d.title);
+    var full = encodeURIComponent(d.title + ' — ' + d.url);
+    return {
+      naver: 'https://share.naver.com/web/shareView?url=' + eu + '&title=' + et,
+      band: 'https://band.us/plugin/share?body=' + full + '&route=' + eu,
+      x: 'https://twitter.com/intent/tweet?text=' + et + '&url=' + eu,
+      fb: 'https://www.facebook.com/sharer/sharer.php?u=' + eu
+    };
+  }
+
+  // Build share modal (fallback / desktop)
+  var modalBg = document.createElement('div');
+  modalBg.className = 'lb-modal-bg';
+  modalBg.id = 'lbShareModal';
+  modalBg.innerHTML =
+    '<div class="lb-modal" role="dialog" aria-modal="true" aria-label="스토리북 공유하기">' +
+      '<div class="lb-modal-head">' +
+        '<div class="lb-modal-title">이 이야기 공유하기</div>' +
+        '<button type="button" class="lb-modal-close" aria-label="닫기">×</button>' +
+      '</div>' +
+      '<div class="lb-modal-sub" id="lbShareModalSub"></div>' +
+      '<div class="lb-modal-grid">' +
+        '<button type="button" class="lb-sbtn primary full" id="lbModalCopy">🔗 링크 복사하기 (카톡·문자 붙여넣기)</button>' +
+        '<a class="lb-sbtn" id="lbModalNaver" target="_blank" rel="noopener">네이버 블로그</a>' +
+        '<a class="lb-sbtn" id="lbModalBand" target="_blank" rel="noopener">밴드</a>' +
+        '<a class="lb-sbtn" id="lbModalX" target="_blank" rel="noopener">X (트위터)</a>' +
+        '<a class="lb-sbtn" id="lbModalFb" target="_blank" rel="noopener">페이스북</a>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modalBg);
+
+  function openModal() {
+    var d = getShareData();
+    var u = snsUrls(d);
+    document.getElementById('lbShareModalSub').textContent = d.title + '\n' + d.url;
+    document.getElementById('lbModalNaver').href = u.naver;
+    document.getElementById('lbModalBand').href = u.band;
+    document.getElementById('lbModalX').href = u.x;
+    document.getElementById('lbModalFb').href = u.fb;
+    modalBg.classList.add('open');
+  }
+  function closeModal() { modalBg.classList.remove('open'); }
+  modalBg.addEventListener('click', function (e) { if (e.target === modalBg) closeModal(); });
+  modalBg.querySelector('.lb-modal-close').addEventListener('click', closeModal);
+  document.getElementById('lbModalCopy').addEventListener('click', function () {
+    copyLink(getShareData().url);
+    closeModal();
+  });
+
+  function triggerShare() {
+    var d = getShareData();
+    if (navigator.share) {
+      navigator.share({ title: d.title, text: d.text, url: d.url }).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        openModal();
+      });
+    } else {
+      openModal();
+    }
+  }
+
+  // Build top sticky bar DOM
   var existingSticky = document.querySelector('.sticky-nav');
   var existingCounter = document.getElementById('counter');
   var initialCounterText = existingCounter ? existingCounter.textContent.trim() : '';
@@ -35,10 +171,11 @@
   nav.innerHTML =
     '<div class="lb-gnav-inner">' +
       '<div class="lb-gnav-top">' +
-        '<a class="lb-gnav-home" href="/">← 전체 목록</a>' +
+        '<a class="lb-gnav-home" href="/">← 목록</a>' +
         '<div class="lb-gnav-arrows">' +
-          '<a class="lb-gnav-arr disabled" id="lbPrevUnit" href="#">‹ 이전 단원</a>' +
-          '<a class="lb-gnav-arr disabled" id="lbNextUnit" href="#">다음 단원 ›</a>' +
+          '<a class="lb-gnav-arr disabled" id="lbPrevUnit" href="#">‹ 이전</a>' +
+          '<a class="lb-gnav-arr disabled" id="lbNextUnit" href="#">다음 ›</a>' +
+          '<button type="button" class="lb-gnav-share" id="lbTopShare" aria-label="이 페이지 공유하기">공유</button>' +
           '<span class="lb-gnav-count" id="counter">' + initialCounterText + '</span>' +
         '</div>' +
       '</div>' +
@@ -51,13 +188,35 @@
   if (existingSticky) {
     existingSticky.parentNode.replaceChild(nav, existingSticky);
   } else {
-    // Also remove standalone .topbar if present so we don't stack two headers
     var oldTop = document.querySelector('.topbar');
     if (oldTop) oldTop.parentNode.replaceChild(nav, oldTop);
     else document.body.insertBefore(nav, document.body.firstChild);
   }
+  document.getElementById('lbTopShare').addEventListener('click', triggerShare);
 
-  // Keep slide counter synced if the page updates #counter
+  // Inject inline share bar right after the viewer (when present)
+  var viewer = document.getElementById('sec-viewer') || document.querySelector('.viewer');
+  if (viewer && viewer.parentNode) {
+    var d0 = getShareData();
+    var u0 = snsUrls(d0);
+    var sbar = document.createElement('div');
+    sbar.className = 'lb-share-bar';
+    sbar.innerHTML =
+      '<div class="lb-share-label">이 이야기가 마음에 드셨나요? 가족·지인과 나눠 보세요</div>' +
+      '<div class="lb-share-btns">' +
+        '<button type="button" class="lb-sbtn primary" id="lbBarShare">공유하기</button>' +
+        '<button type="button" class="lb-sbtn" id="lbBarCopy">링크 복사</button>' +
+        '<a class="lb-sbtn" href="' + u0.naver + '" target="_blank" rel="noopener">네이버</a>' +
+        '<a class="lb-sbtn" href="' + u0.band + '" target="_blank" rel="noopener">밴드</a>' +
+        '<a class="lb-sbtn" href="' + u0.x + '" target="_blank" rel="noopener">X</a>' +
+        '<a class="lb-sbtn" href="' + u0.fb + '" target="_blank" rel="noopener">FB</a>' +
+      '</div>';
+    viewer.parentNode.insertBefore(sbar, viewer.nextSibling);
+    document.getElementById('lbBarShare').addEventListener('click', triggerShare);
+    document.getElementById('lbBarCopy').addEventListener('click', function () { copyLink(getShareData().url); });
+  }
+
+  // Catalog dropdown population
   var normPath = location.pathname.replace(/index\.html$/, '');
   if (!normPath.endsWith('/')) normPath += '/';
 
@@ -121,7 +280,6 @@
       topicSel.addEventListener('change', function () {
         var val = topicSel.value;
         fillUnits(val);
-        // If user switched to a different topic, offer immediate list view with selected topic first (do not auto-navigate until unit chosen, unless user picks one)
         if (val !== 'ALL' && val !== curTopic) {
           var ph = document.createElement('option');
           ph.value = '';

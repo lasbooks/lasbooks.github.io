@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K2.12.8 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요? | 라스북 안산점</title>
+  <meta name="description" content="콜로세움의 I·V·X·L·C·D·M과 라이프니츠 0·1 이진법! K2 전 96권 대장정 피날레 — 라스북 롯데마트 안산점 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 롯데마트 안산점" />
+  <meta property="og:title" content="[K2.12.8] 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?" />
+  <meta property="og:description" content="콜로세움의 I·V·X·L·C·D·M과 라이프니츠 0·1 이진법! K2 전 96권 대장정 피날레" />
+  <meta property="og:image" content="https://lasbooks.github.io/k2/12-8/cover.jpg" />
+  <meta property="og:url" content="https://lasbooks.github.io/k2/12-8/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k2/12-8/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K2.12.8 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?",
+      "description": "콜로세움의 I·V·X·L·C·D·M과 라이프니츠 0·1 이진법! K2 전 96권 대장정 피날레",
+      "image": "https://lasbooks.github.io/k2/12-8/cover.jpg",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k2/12-8/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "컴퓨터는 왜 10진법 대신 2진법을 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "전기 신호가 '켜짐(1)'과 '꺼짐(0)' 두 상태만 구분하면 가장 빠르고 오류가 적기 때문이에요!"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "로마 숫자로 4는 왜 ‘IIII’ 대신 ‘IV’라고 쓰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "기호를 너무 길게 반복하지 않으려고 작은 수를 큰 수 왼쪽에 놓아 빼는(5 - 1 = 4) 간편 규칙을 썼기 때문이에요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px 12px 32px; }
+    .topbar { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="../../">← 전체 목록</a>
+    <span id="counter">1 / 9</span>
+  </div>
+  <div class="viewer" id="viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 최초의 이진법과 로마 숫자는 어떻게 탄생했을까요?"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_binary.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">오늘날 스마트폰과 AI의 심장을 뛰게 하는 마법의 언어, 바로 <em>‘0과 1’ 이진법</em>이에요!</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Binary Code · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_leibniz.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">1703년 독일 수학자 <em>라이프니츠</em>가 0과 1로 모든 수를 표현하는 이진법을 체계화했어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Leibniz · Public domain</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_taijitu.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">그는 동양 고전 《주역》의 <em>음(0)·양(1)</em> 괘에서 깊은 영감과 공감을 얻었답니다.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Taijitu (Yin-Yang) · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_colosseum.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">한편 로마 제국은 <em>I, V, X, L, C, D, M</em> 기호로 콜로세움 좌석과 역사를 새겼죠.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Colosseum · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_big_ben.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">런던의 <em>빅벤 시계</em>와 책의 장 번호에서 로마 숫자는 지금도 우아하게 살아 숨 쉬어요.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Big Ben · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_circuit.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">전기가 <em>켜짐(1) · 꺼짐(0)</em>으로 바뀌는 반도체 덕분에 현대 컴퓨터 시대가 열렸죠.</p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Circuit Board · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_modern_city.jpg')">
+        <div class="head"><span class="code">K2.12.8 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">뼈의 눈금에서 디지털 AI 도시까지 — <em>96권의 인문수학 여행을 함께해 주셔서 감사합니다!</em></p>
+          <div class="foot"><span>라스북 롯데마트 안산점</span><span>Modern City · CC BY 2.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/01_binary.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 단원 이야기도 매일 카톡으로 받아 보세요<br /><strong>롯데마트 안산점 2층</strong></p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>로마 숫자는 I·V·X·L·C·D·M을 더하고 빼서 표기하는 체계로 시계·건축·장 번호에 지금도 쓰여요.</li>
+      <li>라이프니츠(1703)는 0과 1만으로 모든 수를 적는 이진법을 완성하며 동양의 음양 사상에도 주목했어요.</li>
+      <li>약 4만 년 전 뼈 눈금부터 오늘의 AI까지, K2 인문수학 스토리북 96권의 대장정이 완결됩니다!</li>
+    </ul>
+    <h3>❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 컴퓨터는 왜 10진법 대신 2진법을 쓰나요?</div>
+      <div class="faq-a">전기 신호가 &#x27;켜짐(1)&#x27;과 &#x27;꺼짐(0)&#x27; 두 상태만 구분하면 가장 빠르고 오류가 적기 때문이에요!</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 로마 숫자로 4는 왜 ‘IIII’ 대신 ‘IV’라고 쓰나요?</div>
+      <div class="faq-a">기호를 너무 길게 반복하지 않으려고 작은 수를 큰 수 왼쪽에 놓아 빼는(5 - 1 = 4) 간편 규칙을 썼기 때문이에요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://kids.britannica.com/scholars/article/numerals-and-numeral-systems/345278" target="_blank" rel="noopener">Britannica Kids — Numerals &amp; Roman Numerals</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k2.php" target="_blank" rel="noopener">라스북 공식 K2 커리큘럼 (K2.12.8)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Binary_code.jpg" target="_blank" rel="noopener">Binary code.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Gottfried_Wilhelm_Leibniz.jpg" target="_blank" rel="noopener">Gottfried Wilhelm Leibniz.jpg (Public domain)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Taijitu.svg" target="_blank" rel="noopener">Taijitu.svg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Colosseum.jpg" target="_blank" rel="noopener">Colosseum.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Big_Ben.jpg" target="_blank" rel="noopener">Big Ben.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Circuit_board.jpg" target="_blank" rel="noopener">Circuit board.jpg (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Modern_city.jpg" target="_blank" rel="noopener">Modern city.jpg (CC BY 2.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('viewer');
+    viewer.addEventListener('pointerdown', e => { dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging) return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = () => { if (!dragging) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    go(0);
+  </script>
+</body>
+</html>

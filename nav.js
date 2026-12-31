@@ -44,6 +44,17 @@
     /* Toast */
     '.lb-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(16px);z-index:600;background:#102a46;color:#eef7ff;border:1px solid #4fc3f7;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.4);}',
     '.lb-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}',
+    /* PC side arrows wrapper */
+    '.lb-viewer-wrap{position:relative;width:100%;max-width:440px;margin:0 auto;}',
+    '.lb-side-arr{display:none;}',
+    '@media (min-width:680px){',
+      '.lb-side-arr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(13,28,49,0.78);border:1px solid rgba(79,195,247,0.42);color:#eef7ff;font-size:28px;font-weight:300;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:20;padding:0 0 3px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,0.38);transition:background .18s,border-color .18s,opacity .18s,transform .18s;}',
+      '.lb-side-arr.prev{left:-70px;}',
+      '.lb-side-arr.next{right:-70px;}',
+      '.lb-side-arr:hover:not(:disabled){background:rgba(20,46,78,0.92);border-color:#4fc3f7;color:#4fc3f7;transform:translateY(-50%) scale(1.06);}',
+      '.lb-side-arr:active:not(:disabled){transform:translateY(-50%) scale(0.96);}',
+      '.lb-side-arr:disabled{opacity:0.22;cursor:default;box-shadow:none;}',
+    '}',
     /* Cliffhanger Next Episode Card inside Outro */
     '.lb-next-hook{margin:14px auto 10px;padding:14px 16px;max-width:340px;background:rgba(13,30,52,0.88);border:1px solid rgba(79,195,247,0.48);border-radius:16px;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}',
     '.lb-next-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#4fc3f7;background:rgba(79,195,247,0.14);padding:3px 10px;border-radius:999px;margin-bottom:7px;}',
@@ -223,9 +234,10 @@
   }
   document.getElementById('lbTopShare').addEventListener('click', triggerShare);
 
-  // Inject inline share bar right after the viewer (when present)
+  // Inject inline share bar AFTER slide nav (.nav), and add PC-only side arrows
   var viewer = document.getElementById('sec-viewer') || document.querySelector('.viewer');
   if (viewer && viewer.parentNode) {
+    var slideNav = document.querySelector('.nav');
     var d0 = getShareData();
     var u0 = snsUrls(d0);
     var sbar = document.createElement('div');
@@ -242,10 +254,91 @@
         '<a class="lb-sbtn" href="' + u0.x + '" target="_blank" rel="noopener">X</a>' +
         '<a class="lb-sbtn" href="' + u0.fb + '" target="_blank" rel="noopener">FB</a>' +
       '</div>';
-    viewer.parentNode.insertBefore(sbar, viewer.nextSibling);
+    // A: place share bar below [이전] dots [다음] nav bar
+    if (slideNav && slideNav.parentNode) {
+      slideNav.parentNode.insertBefore(sbar, slideNav.nextSibling);
+    } else {
+      viewer.parentNode.insertBefore(sbar, viewer.nextSibling);
+    }
     document.getElementById('lbBarShare').addEventListener('click', triggerShare);
     document.getElementById('lbBarCopy').addEventListener('click', function () { copyLink(getShareData().url); });
     document.getElementById('lbBarIg').addEventListener('click', shareInstagram);
+
+    // B: wrap the card (.viewer) and attach PC-only left/right arrow buttons.
+    // On some legacy pages #sec-viewer is an outer wrapper that also contains .nav,
+    // so resolve the real card element and wrap only that.
+    var card = (viewer.classList && viewer.classList.contains('viewer')) ? viewer : (viewer.querySelector('.viewer') || viewer);
+    var prevBtn = document.getElementById('prev');
+    var nextBtn = document.getElementById('next');
+    if (prevBtn && nextBtn && card.parentNode) {
+      var wrap = document.createElement('div');
+      wrap.className = 'lb-viewer-wrap';
+      card.parentNode.insertBefore(wrap, card);
+      wrap.appendChild(card);
+
+      var sidePrev = document.createElement('button');
+      sidePrev.type = 'button';
+      sidePrev.className = 'lb-side-arr prev';
+      sidePrev.setAttribute('aria-label', '이전 장');
+      sidePrev.title = '이전 장 (←)';
+      sidePrev.textContent = '‹';
+
+      var sideNext = document.createElement('button');
+      sideNext.type = 'button';
+      sideNext.className = 'lb-side-arr next';
+      sideNext.setAttribute('aria-label', '다음 장');
+      sideNext.title = '다음 장 (→)';
+      sideNext.textContent = '›';
+
+      wrap.appendChild(sidePrev);
+      wrap.appendChild(sideNext);
+
+      function syncSideArrows() {
+        sidePrev.disabled = !!prevBtn.disabled;
+        sideNext.disabled = !!nextBtn.disabled;
+      }
+      sidePrev.addEventListener('click', function () {
+        if (!prevBtn.disabled) prevBtn.click();
+        syncSideArrows();
+      });
+      sideNext.addEventListener('click', function () {
+        if (!nextBtn.disabled) nextBtn.click();
+        syncSideArrows();
+      });
+      syncSideArrows();
+
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(syncSideArrows);
+        obs.observe(prevBtn, { attributes: true, attributeFilter: ['disabled'] });
+        obs.observe(nextBtn, { attributes: true, attributeFilter: ['disabled'] });
+      }
+
+      // PC quick click on viewer left/right side (ignore touch, drags, links/buttons)
+      var cStartX = 0, cStartY = 0, cDown = false;
+      card.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch' || e.button !== 0) return;
+        cDown = true;
+        cStartX = e.clientX;
+        cStartY = e.clientY;
+      });
+      card.addEventListener('pointerup', function (e) {
+        if (!cDown || e.pointerType === 'touch') return;
+        cDown = false;
+        if (window.innerWidth < 680) return;
+        if (e.target && e.target.closest && e.target.closest('a,button,input,select')) return;
+        if (Math.abs(e.clientX - cStartX) > 6 || Math.abs(e.clientY - cStartY) > 6) return;
+        var rect = card.getBoundingClientRect();
+        var relX = (e.clientX - rect.left) / rect.width;
+        if (relX < 0.4 && !prevBtn.disabled) {
+          prevBtn.click();
+          syncSideArrows();
+        } else if (relX > 0.6 && !nextBtn.disabled) {
+          nextBtn.click();
+          syncSideArrows();
+        }
+      });
+      card.addEventListener('pointercancel', function () { cDown = false; });
+    }
   }
 
   // Catalog dropdown population

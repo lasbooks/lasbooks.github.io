@@ -225,6 +225,13 @@
       '</div>' +
     '</div>';
 
+  if (existingCounter) {
+    var placeholderCounter = nav.querySelector('#counter');
+    if (placeholderCounter && placeholderCounter.parentNode) {
+      existingCounter.classList.add('lb-gnav-count');
+      placeholderCounter.parentNode.replaceChild(existingCounter, placeholderCounter);
+    }
+  }
   if (existingSticky) {
     existingSticky.parentNode.replaceChild(nav, existingSticky);
   } else {

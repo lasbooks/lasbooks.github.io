@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K3.3.5 수소가 도와주면 자동차가 움직여요 | 라스북</title>
+  <meta name="description" content="수소 충전소, 700기압 수소 탱크, 연료 전지 스택에서 수소와 산소가 전기를 만드는 원리, 모터로 달리는 수소차와 수소 버스, 배기구에서 나오는 물까지 — 라스북 인문수학 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 인문수학 스토리북" />
+  <meta property="og:title" content="[K3.3.5] 수소가 도와주면 자동차가 움직여요" />
+  <meta property="og:description" content="수소와 산소가 연료 전지에서 만나 전기를 만들고 차를 움직여요! 배기구에서는 물만 나와요" />
+  <meta property="og:image" content="https://lasbooks.github.io/k3/3-5/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://lasbooks.github.io/k3/3-5/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k3/3-5/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K3.3.5 수소가 도와주면 자동차가 움직여요",
+      "description": "수소와 산소가 연료 전지에서 만나 전기를 만들고 차를 움직여요! 배기구에서는 물만 나와요",
+      "image": "https://lasbooks.github.io/k3/3-5/cover.jpg",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k3/3-5/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "수소차는 전기차인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "모터로 달린다는 점은 전기차와 같아요. 다만 전기를 배터리에 충전하는 대신, 수소로 전기를 만들어 내는 점이 달라요. 그래서 '수소 전기차'라고도 불러요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수소는 어디에서 구하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물을 전기 분해해 만들거나 천연가스에서 뽑아내요. 태양광·풍력 같은 깨끗한 전기로 물을 분해하면 이산화탄소가 적게 나와요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수소차는 왜 아직 많지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수소 충전소가 적고 수소를 만들고 운반하는 데 비용이 들기 때문이에요. 지금도 차와 충전소를 함께 늘려 가고 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수소는 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수소 탱크는 아주 단단하게 만들어 충돌 시험을 통과해요. 수소는 가볍고 잘 타는 기체라서 다룰 때는 전문가의 안전 규칙을 꼭 지켜요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    
+  </header>
+  <div class="viewer" id="sec-viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 수소가 도와주면 자동차가 움직여요"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_hydrogen_station.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소 충전소의 하얀 기둥이 <em>수소를 넣는 충전기</em>예요. 수소차는 약 <em>3~5분</em>이면 충전을 마쳐요. 휘발유를 넣는 것처럼 빠르답니다.</p>
+          <div class="foot"><span></span><span>Tiia Monto · CC BY 4.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_fuel_cell_tank.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소차 뒤쪽에는 주황색 <em>수소 탱크</em>가, 앞쪽에는 <em>연료 전지</em>가 있어요. 탱크는 수소를 <em>700기압</em>이나 되는 높은 압력으로 눌러 담아요.</p>
+          <div class="foot"><span></span><span>Mariordo (Mario Roberto Durán Orti · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_fuel_cell_stack.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">이 판들이 쌓인 <em>연료 전지 스택</em>이에요. 수소와 공기 속 산소가 얇은 막에서 만나 <em>전기</em>를 만들고, 남는 것은 <em>물</em>뿐이에요.</p>
+          <div class="foot"><span></span><span>Hatsukari715 · Public domain</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_hydrogen_bus.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소 버스도 도시 거리를 달려요. 소음이 적고 배기구에서는 <em>물방울</em>만 똑똑 떨어져요. 수소는 버스·트럭처럼 많이 달려야 하는 차에도 쓰여요.</p>
+          <div class="foot"><span></span><span>Syced · CC0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_nexo.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소 승용차는 전기 자동차처럼 <em>모터</em>로 움직여요. 수소가 만든 전기로 모터를 돌리면 차가 조용하고 힘차게 달려요.</p>
+          <div class="foot"><span></span><span>Damian B Oh · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_hydrogen_fueling.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소차는 충전소에서 <em>수소를 채우면</em> 다시 멀리 달릴 수 있어요. 다만 충전소가 아직 많지 않아서, 곳곳에 세우는 일이 이어지고 있어요.</p>
+          <div class="foot"><span></span><span>Dicklyon · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_water_drop.jpg')">
+        <div class="head"><span class="code">K3.3.5 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소차의 배기구에서는 <em>물방울</em>이 떨어져요. 수소가 산소와 만나 물이 되었기 때문이에요. 수소는 물에서 왔다가 다시 물로 돌아가는 깨끗한 에너지랍니다.</p>
+          <div class="foot"><span></span><span>Stanislav.nevyhosteny · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/07_water_drop.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 이야기도 매일 카톡으로 받아 보세요</p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>수소차는 차 안의 탱크에 담은 수소와 공기 속 산소를 연료 전지에서 만나게 해 전기를 만들어요.</li>
+      <li>그 전기로 모터를 돌려 달리고, 배기구에서는 물만 나와요.</li>
+      <li>수소 충전은 3~5분이면 되지만, 충전소를 더 많이 세우는 일이 남아 있어요.</li>
+    </ul>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 수소차는 전기차인가요?</div>
+      <div class="faq-a">모터로 달린다는 점은 전기차와 같아요. 다만 전기를 배터리에 충전하는 대신, 수소로 전기를 만들어 내는 점이 달라요. 그래서 &#x27;수소 전기차&#x27;라고도 불러요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 수소는 어디에서 구하나요?</div>
+      <div class="faq-a">물을 전기 분해해 만들거나 천연가스에서 뽑아내요. 태양광·풍력 같은 깨끗한 전기로 물을 분해하면 이산화탄소가 적게 나와요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 수소차는 왜 아직 많지 않나요?</div>
+      <div class="faq-a">수소 충전소가 적고 수소를 만들고 운반하는 데 비용이 들기 때문이에요. 지금도 차와 충전소를 함께 늘려 가고 있어요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 수소는 안전한가요?</div>
+      <div class="faq-a">수소 탱크는 아주 단단하게 만들어 충돌 시험을 통과해요. 수소는 가볍고 잘 타는 기체라서 다룰 때는 전문가의 안전 규칙을 꼭 지켜요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources" id="sec-sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://www.energy.gov/eere/fuelcells/fuel-cell-basics" target="_blank" rel="noopener">U.S. Department of Energy — Fuel Cell Basics</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/fuel-cells" target="_blank" rel="noopener">U.S. Department of Energy — Fuel Cells</a></li>
+      <li><a href="https://afdc.energy.gov/vehicles/fuel_cell.html" target="_blank" rel="noopener">U.S. Department of Energy, AFDC — Fuel Cell Vehicles</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/hydrogen-storage" target="_blank" rel="noopener">U.S. Department of Energy — Hydrogen Storage</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/hydrogen-production-electrolysis" target="_blank" rel="noopener">U.S. Department of Energy — Hydrogen Production: Electrolysis</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k3.php" target="_blank" rel="noopener">라스북 공식 K3 커리큘럼</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Toyota_Mirai_(JPD20)_IMG_5303.jpg" target="_blank" rel="noopener">Toyota Mirai (JPD20) IMG 5303.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hydrogen_station_in_Jyv%C3%A4skyl%C3%A4.jpg" target="_blank" rel="noopener">Hydrogen station in Jyväskylä.jpg (CC BY 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Toyota_Mirai_fuel_cell_stack_and_hydrogen_tank_SAO_2016_9032.jpg" target="_blank" rel="noopener">Toyota Mirai fuel cell stack and hydrogen tank SAO 2016 9032.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Honda_FC_STACK.JPG" target="_blank" rel="noopener">Honda FC STACK.JPG (Public domain)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Fuel_cell_bus_in_Shibuya_(96528).jpg" target="_blank" rel="noopener">Fuel cell bus in Shibuya (96528).jpg (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hyundai_Nexo_Premium_FE_Copper_Metallic_(9).jpg" target="_blank" rel="noopener">Hyundai Nexo Premium FE Copper Metallic (9).jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hydrogen_fueling.jpg" target="_blank" rel="noopener">Hydrogen fueling.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Water_droplet_and_splash.jpg" target="_blank" rel="noopener">Water droplet and splash.jpg (CC BY-SA 4.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
+    go(0);
+  </script>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

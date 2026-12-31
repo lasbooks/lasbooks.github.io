@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K3.3.2 물을 분해하면 무엇을 만들 수 있어요? | 라스북</title>
+  <meta name="description" content="물 분자(수소 2개 + 산소 1개), 전기 분해로 수소와 산소를 얻는 원리, 수소 2 : 산소 1의 부피비, 수소의 가벼움과 연료 전지까지 — 물을 분해하면 무엇을 만들 수 있는지 알아봐요. 라스북 인문수학 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 인문수학 스토리북" />
+  <meta property="og:title" content="[K3.3.2] 물을 분해하면 무엇을 만들 수 있어요?" />
+  <meta property="og:description" content="물에 전기를 흘리면 수소와 산소로 나뉘어요! 물 분자부터 전기 분해, 연료 전지까지" />
+  <meta property="og:image" content="https://lasbooks.github.io/k3/3-2/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://lasbooks.github.io/k3/3-2/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k3/3-2/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K3.3.2 물을 분해하면 무엇을 만들 수 있어요?",
+      "description": "물에 전기를 흘리면 수소와 산소로 나뉘어요! 물 분자부터 전기 분해, 연료 전지까지",
+      "image": "https://lasbooks.github.io/k3/3-2/cover.jpg",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k3/3-2/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "물을 분해할 때 왜 수소가 산소보다 2배 많이 나오나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물 분자 하나에 수소 원자 2개와 산소 원자 1개가 들어 있기 때문이에요. 그래서 물 분자 2개를 분해하면 수소 분자 2개와 산소 분자 1개가 생겨요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수소는 왜 좋은 연료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수소를 쓰면 이산화탄소를 내지 않고 물만 남기 때문이에요. 또 물을 전기 분해해 다시 만들 수 있어요. 다만 수소를 만들 때 쓰는 전기가 깨끗한지도 중요해요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연료 전지는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수소와 산소가 만나는 화학 반응으로 전기를 만들어 내는 장치예요. 물의 전기 분해와 방향이 반대라고 생각하면 쉬워요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "물을 분해하는 데 왜 전기가 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "물 분자 사이의 단단한 결합을 끊으려면 에너지가 필요해요. 그 에너지를 전기로 보태 주면 물이 수소와 산소로 나뉘어요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    
+  </header>
+  <div class="viewer" id="sec-viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 물을 분해하면 무엇을 만들 수 있어요?"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_water_molecule.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">물 한 방울 속에는 물 분자가 아주 많이 들어 있어요. 물 분자는 <em>수소 원자 2개와 산소 원자 1개</em>가 손을 잡고 있어요. 그래서 화학식으로 H2O라고 씁니다.</p>
+          <div class="foot"><span></span><span>Ljeto · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_electrolysis_apparatus.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">물에 전기를 흘려보내면 물이 두 가지 기체로 나뉘어요. 이 방법을 <em>전기 분해</em>라고 해요. 전기를 흘려보내면 양쪽 전극에서 기포가 보글보글 올라옵니다.</p>
+          <div class="foot"><span></span><span>No machine-readable author provide · Public domain</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_electrolysis_lab.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">실험실에서 물을 분해하면 (-)극에서는 <em>수소</em>가, (+)극에서는 <em>산소</em>가 생겨요. 수소의 양은 산소의 <em>2배</em>예요. 물 분자에 수소가 2개, 산소가 1개 들어 있기 때문이에요.</p>
+          <div class="foot"><span></span><span>Valle de Aves · CC BY 4.0</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_bubbles.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">물속에서 올라오는 기포를 자세히 보세요. 두 기체는 모두 색도 냄새도 없어서 눈으로 구별하기 어려워요. 그래서 기포가 모이는 양을 재어 수소와 산소를 구별한답니다.</p>
+          <div class="foot"><span></span><span>Joe Burch · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_hydrogen_balloon.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소는 <em>공기보다 14배 가벼워요</em>. 그래서 수소를 채운 풍선은 하늘로 둥둥 떠오릅니다. 옛날에는 비행선에도 수소를 썼지만, 불에 타기 쉬워 지금은 안전한 헬륨을 써요.</p>
+          <div class="foot"><span></span><span>camelNotation · CC0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_electrolyzer.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">물을 분해해 얻은 수소는 <em>에너지를 저장하는 연료</em>로 쓸 수 있어요. 태양광·풍력으로 만든 전기로 물을 분해해 수소를 만들면, 필요할 때 다시 전기를 낼 수 있답니다.</p>
+          <div class="foot"><span></span><span>Rhetos · CC0</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_fuel_cell.jpg')">
+        <div class="head"><span class="code">K3.3.2 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">수소와 산소가 <em>연료 전지</em>에서 만나면 전기가 생기고 <em>물</em>이 남아요. 물을 분해해 얻은 수소가 다시 물로 돌아오는 거예요. 그래서 수소는 깨끗한 연료라고 불러요.</p>
+          <div class="foot"><span></span><span>Idaho National Laboratory · CC BY 2.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/07_fuel_cell.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 이야기도 매일 카톡으로 받아 보세요</p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>물 분자는 수소 원자 2개와 산소 원자 1개가 결합한 H2O예요.</li>
+      <li>물에 전기를 흘리는 전기 분해로 수소와 산소를 얻는데, 수소의 양은 산소의 2배예요.</li>
+      <li>수소는 공기보다 가볍고, 산소와 만나면 전기를 내고 다시 물로 돌아와요.</li>
+    </ul>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 물을 분해할 때 왜 수소가 산소보다 2배 많이 나오나요?</div>
+      <div class="faq-a">물 분자 하나에 수소 원자 2개와 산소 원자 1개가 들어 있기 때문이에요. 그래서 물 분자 2개를 분해하면 수소 분자 2개와 산소 분자 1개가 생겨요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 수소는 왜 좋은 연료인가요?</div>
+      <div class="faq-a">수소를 쓰면 이산화탄소를 내지 않고 물만 남기 때문이에요. 또 물을 전기 분해해 다시 만들 수 있어요. 다만 수소를 만들 때 쓰는 전기가 깨끗한지도 중요해요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 연료 전지는 무엇인가요?</div>
+      <div class="faq-a">수소와 산소가 만나는 화학 반응으로 전기를 만들어 내는 장치예요. 물의 전기 분해와 방향이 반대라고 생각하면 쉬워요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 물을 분해하는 데 왜 전기가 필요한가요?</div>
+      <div class="faq-a">물 분자 사이의 단단한 결합을 끊으려면 에너지가 필요해요. 그 에너지를 전기로 보태 주면 물이 수소와 산소로 나뉘어요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources" id="sec-sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://www.energy.gov/eere/fuelcells/hydrogen-production-electrolysis" target="_blank" rel="noopener">U.S. Department of Energy — Hydrogen Production: Electrolysis</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/hydrogen-fuel-basics" target="_blank" rel="noopener">U.S. Department of Energy — Hydrogen Fuel Basics</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/hydrogen-storage" target="_blank" rel="noopener">U.S. Department of Energy — Hydrogen Storage</a></li>
+      <li><a href="https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis" target="_blank" rel="noopener">OpenStax Chemistry 2e 17.7 — Electrolysis</a></li>
+      <li><a href="https://www.energy.gov/eere/fuelcells/fuel-cell-basics" target="_blank" rel="noopener">U.S. Department of Energy — Fuel Cell Basics</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k3.php" target="_blank" rel="noopener">라스북 공식 K3 커리큘럼</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Water_splashing_out_of_a_full_clear,_glass_cup._(15055172195).jpg" target="_blank" rel="noopener">Water splashing out of a full clear, glass cup. (15055172195).jpg (Public domain)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Molecule_of_water.jpg" target="_blank" rel="noopener">Molecule of water.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Elektrolyseapparat.jpg" target="_blank" rel="noopener">Elektrolyseapparat.jpg (Public domain)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Hidrolisis_del_agua.jpg" target="_blank" rel="noopener">Hidrolisis del agua.jpg (CC BY 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Bubble_Ring_in_Sunlight.JPG" target="_blank" rel="noopener">Bubble Ring in Sunlight.JPG (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:High_Altitude_Hydrogen_Balloon_with_Payload.JPG" target="_blank" rel="noopener">High Altitude Hydrogen Balloon with Payload.JPG (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Wasserzersetzer_(Firma_LCEM).jpg" target="_blank" rel="noopener">Wasserzersetzer (Firma LCEM).jpg (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Fuel_Cell_(3639566403).jpg" target="_blank" rel="noopener">Fuel Cell (3639566403).jpg (CC BY 2.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
+    go(0);
+  </script>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

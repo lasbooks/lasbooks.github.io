@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K3.4.3 두 발 달린 동물이 어떻게 빨리 달려요? | 라스북</title>
+  <meta name="description" content="시속 70km 타조와 발가락 두 개, 깡충 뛰는 캥거루와 꼬리, 100m 9.58초 우사인 볼트, 발 아치 스프링, 시속 50km 에뮤까지 — 두 발로 달리는 동물들의 비밀. 라스북 인문수학 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 인문수학 스토리북" />
+  <meta property="og:title" content="[K3.4.3] 두 발 달린 동물이 어떻게 빨리 달려요?" />
+  <meta property="og:description" content="타조·캥거루·사람·에뮤는 모두 두 발로 달려요. 긴 다리와 스프링 같은 힘줄이 비밀이에요" />
+  <meta property="og:image" content="https://lasbooks.github.io/k3/4-3/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://lasbooks.github.io/k3/4-3/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k3/4-3/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K3.4.3 두 발 달린 동물이 어떻게 빨리 달려요?",
+      "description": "타조·캥거루·사람·에뮤는 모두 두 발로 달려요. 긴 다리와 스프링 같은 힘줄이 비밀이에요",
+      "image": "https://lasbooks.github.io/k3/4-3/cover.jpg",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k3/4-3/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "타조는 왜 빠를까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "긴 다리로 한 번에 넓게 내디디고, 몸이 가벼우며, 다리의 힘줄이 스프링처럼 힘을 돌려주기 때문이에요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "캥거루는 왜 깡충 뛰나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "두 뒷다리와 굵은 꼬리로 뛰는 것이 캥거루에게는 아주 효율적인 이동 방법이에요. 아킬레스건에 에너지를 저장해 오래 뛰어도 지치지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사람도 동물처럼 빨리 달릴 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "사람은 두 발 동물 중에서는 빠른 편이지만 타조보다는 느려요. 대신 발바닥 아치가 스프링처럼 힘을 돌려줘 오래 달리기에 알맞아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "에뮤는 어떤 새인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "호주에 사는 날지 못하는 큰 새로, 타조처럼 두 발로 빠르게 달려요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    
+  </header>
+  <div class="viewer" id="sec-viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 두 발 달린 동물이 어떻게 빨리 달려요?"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_ostrich_running.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">타조가 긴 다리로 <em>사막을 가로질러</em> 달려요. 타조는 시속 <em>70km</em> 가까이 달릴 수 있는 <em>가장 빠른 두 발 동물</em>이에요. 발에는 <em>발가락이 딱 두 개</em>뿐이지요.</p>
+          <div class="foot"><span></span><span>Charles J. Sharp · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_ostrich_head.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">타조는 머리와 부리가 작고 가벼워요. <em>몸을 가볍게</em> 만들어야 빠르게 달릴 수 있어요. 긴 목은 달릴 때 <em>몸의 균형</em>을 잡아 줍니다.</p>
+          <div class="foot"><span></span><span>Tony Wills · CC BY 2.5</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_young_kangaroo.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">캥거루는 <em>두 뒷다리로 깡충깡충</em> 뛰어요. 붉은캥거루는 시속 <em>70km</em> 가까이 뛸 수 있고, 굵은 <em>꼬리</em>가 넘어지지 않게 균형을 잡아 줘요.</p>
+          <div class="foot"><span></span><span>Quartl · CC BY-SA 3.0</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_sprinter_bolt.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">사람도 두 발로 달려요. 우사인 볼트는 100m를 <em>9.58초</em>에 달렸어요. 가장 빨랐을 때의 속도는 시속 <em>44km</em>가 넘었답니다.</p>
+          <div class="foot"><span></span><span>Richard Giles · CC BY-SA 2.0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_marathon_runners.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">오래 달리는 사람은 <em>팔을 번갈아 흔들며</em> 보폭과 리듬을 지켜요. 발바닥 아치와 아킬레스건 같은 <em>스프링</em>이 한 걸음마다 힘을 돌려줘요.</p>
+          <div class="foot"><span></span><span>Leonhard Lenz · CC0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_emu_port_campbell.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">에뮤는 타조의 사촌이에요. 두 발로 <em>시속 50km</em>쯤 달릴 수 있어요. 타조처럼 <em>긴 다리와 가벼운 몸</em>으로 먼 길을 빠르게 달려요.</p>
+          <div class="foot"><span></span><span>fry_theonly · CC BY-SA 2.0</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_emus_field.jpg')">
+        <div class="head"><span class="code">K3.4.3 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">큰 새든 사람이든, 빠르게 달리는 두 발 동물에게는 공통점이 있어요. <em>긴 다리와 가벼운 몸</em>, 그리고 <em>스프링처럼 튀는 힘줄</em>이에요. 두 발을 번갈아 내디디며 <em>균형</em>을 잡는 거예요.</p>
+          <div class="foot"><span></span><span>Calistemon · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/07_emus_field.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 이야기도 매일 카톡으로 받아 보세요</p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>타조는 발가락 두 개로 시속 70km 가까이, 캥거루는 두 발로 깡충 뛰어 시속 70km 가까이 달려요.</li>
+      <li>사람은 100m를 9.58초에 달린 우사인 볼트처럼 두 발로 달리며, 발 아치와 아킬레스건이 스프링 역할을 해요.</li>
+      <li>두 발 동물은 긴 다리, 가벼운 몸, 탄성 힘줄, 균형을 잡는 꼬리나 팔로 빠르게 달려요.</li>
+    </ul>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 타조는 왜 빠를까요?</div>
+      <div class="faq-a">긴 다리로 한 번에 넓게 내디디고, 몸이 가벼우며, 다리의 힘줄이 스프링처럼 힘을 돌려주기 때문이에요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 캥거루는 왜 깡충 뛰나요?</div>
+      <div class="faq-a">두 뒷다리와 굵은 꼬리로 뛰는 것이 캥거루에게는 아주 효율적인 이동 방법이에요. 아킬레스건에 에너지를 저장해 오래 뛰어도 지치지 않아요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 사람도 동물처럼 빨리 달릴 수 있나요?</div>
+      <div class="faq-a">사람은 두 발 동물 중에서는 빠른 편이지만 타조보다는 느려요. 대신 발바닥 아치가 스프링처럼 힘을 돌려줘 오래 달리기에 알맞아요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 에뮤는 어떤 새인가요?</div>
+      <div class="faq-a">호주에 사는 날지 못하는 큰 새로, 타조처럼 두 발로 빠르게 달려요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources" id="sec-sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://animals.sandiegozoo.org/animals/ostrich" target="_blank" rel="noopener">San Diego Zoo Wildlife Alliance — Ostrich</a></li>
+      <li><a href="https://nationalzoo.si.edu/animals/ostrich" target="_blank" rel="noopener">Smithsonian&#x27;s National Zoo — Ostrich</a></li>
+      <li><a href="https://australian.museum/learn/animals/mammals/red-kangaroo/" target="_blank" rel="noopener">Australian Museum — Red kangaroo</a></li>
+      <li><a href="https://australian.museum/learn/animals/mammals/eastern-grey-kangaroo/" target="_blank" rel="noopener">Australian Museum — Eastern grey kangaroo</a></li>
+      <li><a href="https://australian.museum/learn/animals/birds/emu/" target="_blank" rel="noopener">Australian Museum — Emu</a></li>
+      <li><a href="https://nationalzoo.si.edu/animals/emu" target="_blank" rel="noopener">Smithsonian&#x27;s National Zoo — Emu</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/3808070/" target="_blank" rel="noopener">Ker et al. 1987, Nature — The spring in the arch of the human foot (PubMed)</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k3.php" target="_blank" rel="noopener">라스북 공식 K3 커리큘럼</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Kangaroo_Island_Western_grey_kangaroo_(Macropus_fuliginosus_fuliginosus)_hopping.jpg" target="_blank" rel="noopener">Kangaroo Island Western grey kangaroo (Macropus fuliginosus fuliginosus) hopping.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Common_ostrich_(Struthio_camelus_australis)_male_running_composite.jpg" target="_blank" rel="noopener">Common ostrich (Struthio camelus australis) male running composite.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Farmed_Ostrich.JPG" target="_blank" rel="noopener">Farmed Ostrich.JPG (CC BY 2.5)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Eastern_Grey_Kangaroo_Young_Portrait.JPG" target="_blank" rel="noopener">Eastern Grey Kangaroo Young Portrait.JPG (CC BY-SA 3.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Usain_Bolt_Olympics_Celebration.jpg" target="_blank" rel="noopener">Usain Bolt Olympics Celebration.jpg (CC BY-SA 2.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Professional_runners_at_Berlin-Marathon_2025-09-21_47.jpg" target="_blank" rel="noopener">Professional runners at Berlin-Marathon 2025-09-21 47.jpg (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Dromaius_novaehollandiae,_Port_Campbell_National_Park_1.jpg" target="_blank" rel="noopener">Dromaius novaehollandiae, Port Campbell National Park 1.jpg (CC BY-SA 2.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Emus_(Dromaius_novaehollandiae)_at_the_boundary_of_Stokes_National_Park,_January_2024_02.jpg" target="_blank" rel="noopener">Emus (Dromaius novaehollandiae) at the boundary of Stokes National Park, January 2024 02.jpg (CC BY-SA 4.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
+    go(0);
+  </script>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

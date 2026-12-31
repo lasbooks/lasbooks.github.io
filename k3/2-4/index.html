@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>K3.2.4 왜 따뜻함을 느껴요? | 라스북</title>
+  <meta name="description" content="햇빛의 복사열, 피부의 온열 수용체 TRPV1, 컵에서 손으로 옮겨 가는 전도, 담요가 몸의 열을 붙잡는 원리, 음식을 소화하며 만드는 열까지 — 라스북 인문수학 스토리북" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="라스북 인문수학 스토리북" />
+  <meta property="og:title" content="[K3.2.4] 왜 따뜻함을 느껴요?" />
+  <meta property="og:description" content="따뜻함은 해와 몸이 전해 주는 열이에요! 복사·전도, 담요와 옷, 그리고 우리 몸속 작은 난로" />
+  <meta property="og:image" content="https://lasbooks.github.io/k3/2-4/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://lasbooks.github.io/k3/2-4/" />
+  <link rel="canonical" href="https://lasbooks.github.io/k3/2-4/" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "K3.2.4 왜 따뜻함을 느껴요?",
+      "description": "따뜻함은 해와 몸이 전해 주는 열이에요! 복사·전도, 담요와 옷, 그리고 우리 몸속 작은 난로",
+      "image": "https://lasbooks.github.io/k3/2-4/cover.jpg",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "author": {
+        "@type": "Person",
+        "name": "전승현",
+        "alternateName": "Editor-J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "LASBOOK"
+      },
+      "mainEntityOfPage": "https://lasbooks.github.io/k3/2-4/",
+      "isBasedOn": "https://lasbook.tistory.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "담요를 두르면 왜 금방 따뜻해지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "담요가 열을 만드는 것이 아니라, 몸에서 빠져나가는 열을 붙잡아 두기 때문이에요. 그래서 몸이 스스로 만든 열이 담요 안에 머물러 따뜻해져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "추우면 손이 왜 차가워지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시상하부가 피부 가까이의 혈관을 좁혀 몸의 중심부에 열을 지키려 하기 때문이에요. 그래서 손발이 먼저 차가워져요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "햇빛은 왜 따뜻한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "해에서 오는 복사에너지가 피부와 땅에 닿아 열로 바뀌기 때문이에요. 해는 공기를 거의 데우지 않고 땅과 피부를 직접 데워요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "너무 뜨거운 음료는 괜찮나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "따뜻한 음료는 몸을 데워 주지만, 김이 나는 아주 뜨거운 음료는 입과 식도를 데일 수 있어요. 조금 식혀서 천천히 마셔요."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
+    html { scroll-behavior:smooth; }
+    .sticky-nav { position:sticky; top:0; z-index:50; width:100%; max-width:440px; background:rgba(5,11,22,.92); backdrop-filter:blur(10px); border-bottom:1px solid #1b314e; padding:10px 4px; margin-bottom:10px; display:flex; flex-direction:column; gap:8px; }
+    .topbar { width:100%; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+    .topbar a { color:var(--accent); text-decoration:none; font-weight:700; }
+    .jumpmenu { display:flex; gap:6px; justify-content:space-between; }
+    .jumpmenu a { flex:1; text-align:center; padding:6px 4px; border-radius:999px; background:#0e1d33; border:1px solid #203a5e; color:#d7eeff; text-decoration:none; font-size:12px; font-weight:600; }
+    .jumpmenu a:hover, .jumpmenu a:active { background:var(--accent); color:#061322; border-color:var(--accent); }
+    #sec-viewer, #sec-summary, #sec-faq, #sec-sources { scroll-margin-top:92px; }
+    .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
+    .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
+    .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide.cover-only::before { background:none; }
+    .slide > * { position:relative; z-index:1; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
+    .code { color:var(--accent); }
+    .wm { color:#e2f3ff; opacity:.92; }
+    .copy { margin-top:auto; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
+    .sentence em { font-style:normal; color:var(--accent); }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
+    .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
+    .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
+    .outro h2 { font-size:34px; letter-spacing:-.02em; }
+    .outro p { font-size:15px; color:#d7eeff; line-height:1.6; }
+    .outro p strong { color:var(--accent); font-weight:700; }
+    .cta { display:inline-block; margin-top:10px; background:var(--accent); color:#061322; text-decoration:none; font-weight:700; font-size:15px; padding:12px 26px; border-radius:999px; }
+    .byline { margin-top:18px; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-style:normal; font-size:13px; font-weight:600; color:rgba(215,238,255,.78); letter-spacing:.08em; }
+    .nav { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:12px; }
+    .btn { background:#11233b; color:var(--text); border:1px solid #254166; border-radius:999px; padding:8px 16px; font-size:13px; font-weight:600; cursor:pointer; }
+    .btn:disabled { opacity:.35; cursor:default; }
+    .dots { display:flex; gap:6px; align-items:center; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#2e4a6e; cursor:pointer; border:none; padding:0; }
+    .dot.active { width:20px; border-radius:4px; background:var(--accent); }
+    .sources { width:100%; max-width:440px; margin-top:22px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:14px 16px; font-size:12px; color:var(--muted); }
+    .sources summary { cursor:pointer; font-weight:700; color:#e4f4ff; }
+    .sources ul { margin-top:10px; padding-left:16px; display:flex; flex-direction:column; gap:6px; }
+    .sources a { color:var(--accent); word-break:break-all; }
+    .seo-box { width:100%; max-width:440px; margin-top:16px; background:#0b1729; border:1px solid #1b314e; border-radius:14px; padding:18px 16px; font-size:13.5px; color:#d7eeff; line-height:1.65; }
+    .seo-box h3 { font-size:14px; color:var(--accent); margin-bottom:8px; letter-spacing:-.01em; }
+    .seo-box ul { padding-left:18px; display:flex; flex-direction:column; gap:4px; margin-bottom:14px; }
+    .seo-box .faq-item { border-top:1px solid #182c47; padding-top:10px; margin-top:10px; }
+    .seo-box .faq-q { font-weight:700; color:#f4faff; margin-bottom:3px; }
+    .seo-box .faq-a { color:var(--muted); font-size:13px; }
+    .deep-link { display:block; margin-top:14px; text-align:center; padding:11px 14px; border-radius:10px; border:1px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+    .deep-link:hover { background:var(--accent); color:#061322; }
+  </style>
+</head>
+<body>
+  <header class="sticky-nav">
+    <div class="topbar">
+      <a href="../../">← 전체 목록</a>
+      <span id="counter">1 / 9</span>
+    </div>
+    
+  </header>
+  <div class="viewer" id="sec-viewer">
+    <div class="track" id="track">
+      <!-- 1. Cover -->
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 왜 따뜻함을 느껴요?"></section>
+      <!-- 2. Body 1 -->
+      <section class="slide" style="background-image:url('./slides/01_daisies_sunrise.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 01/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">해님이 막 떠오를 때, 꽃잎에 닿은 햇빛이 따뜻함을 전해요. 해의 빛은 <em>공기를 거의 데우지 않고</em>, 땅과 피부에 닿아 직접 데워요. 이것을 <em>복사</em>라고 해요.</p>
+          <div class="foot"><span></span><span>Lena.mvg · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 3. Body 2 -->
+      <section class="slide" style="background-image:url('./slides/02_dawn_valley.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 02/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">해가 뜨며 안개가 걷히는 들판처럼, 세상은 아침 햇살로 서서히 데워져요. 피부는 43℃쯤의 뜨거운 자극을 알아채는 <em>온열 수용체(TRPV1)</em>로 따뜻함을 느껴요. 이 발견은 <em>2021년 노벨 생리의학상</em>을 받았어요.</p>
+          <div class="foot"><span></span><span>Taypapas · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 4. Body 3 -->
+      <section class="slide" style="background-image:url('./slides/03_tea_cup.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 03/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">따뜻한 차 한 잔을 두 손으로 감싸면 손바닥으로 열이 전해져요. 이렇게 <em>물체가 닿아 열이 옮겨 가는 것</em>을 '전도'라고 해요.</p>
+          <div class="foot"><span></span><span>Chenspec · CC BY-SA 4.0</span></div>
+        </div>
+      </section>
+      <!-- 5. Body 4 -->
+      <section class="slide" style="background-image:url('./slides/04_bread.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 04/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">오븐에서 막 나온 빵이 폭신하고 따뜻해요. 음식을 소화하고 몸속에서 일을 할 때도 <em>열이 조금씩 만들어져요</em>. 그래서 우리 몸은 늘 따뜻하게 유지된답니다.</p>
+          <div class="foot"><span></span><span>Ben Garratt wstn · CC0</span></div>
+        </div>
+      </section>
+      <!-- 6. Body 5 -->
+      <section class="slide" style="background-image:url('./slides/05_blanket.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 05/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">담요는 스스로 열을 내지 않아요. <em>우리 몸이 내보내는 열을 붙잡아 두어</em> 체온을 지켜 주는 거예요. 옷을 겹쳐 입는 것과 같은 원리예요.</p>
+          <div class="foot"><span></span><span>Kelly Sikkema kelsikkema · CC0</span></div>
+        </div>
+      </section>
+      <!-- 7. Body 6 -->
+      <section class="slide" style="background-image:url('./slides/06_cat_sleeping.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 06/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">햇볕이 잘 드는 곳을 찾아 낮잠을 즐기는 고양이를 본 적 있나요? 고양이도 이렇게 <em>햇빛을 쬐며 몸을 따뜻하게</em> 한답니다.</p>
+          <div class="foot"><span></span><span>Moyan Brenn from Italy · CC BY 2.0</span></div>
+        </div>
+      </section>
+      <!-- 8. Body 7 -->
+      <section class="slide" style="background-image:url('./slides/07_campfire.jpg')">
+        <div class="head"><span class="code">K3.2.4 · 07/07</span><span class="wm">LASBOOK</span></div>
+        <div class="copy">
+          <p class="sentence">모닥불은 나무가 품고 있던 <em>에너지를 열과 빛으로</em> 내보내는 것이에요. 옛사람들은 불 덕분에 추위를 이기고 따뜻한 밤을 보낼 수 있었어요.</p>
+          <div class="foot"><span></span><span>Eric Dufresne from Trois-Rivières, · CC BY 2.0</span></div>
+        </div>
+      </section>
+      <!-- 9. Outro -->
+      <section class="slide outro" style="background-image:url('./slides/07_campfire.jpg')">
+        <div>
+          <div class="bar"></div>
+          <h2 style="margin-top:16px">LASBOOK</h2>
+          <p style="margin-top:10px">다음 이야기도 매일 카톡으로 받아 보세요</p>
+          <a class="cta" href="https://open.kakao.com/o/psio2zji" target="_blank" rel="noopener">다음 이야기도 받아보기</a>
+          <div class="byline">by Editor-J</div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn" id="prev">이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next">다음</button>
+  </div>
+  <article class="seo-box" id="sec-summary" aria-label="핵심 요약 및 자주 묻는 질문">
+    <h3>💡 3줄 핵심 요약</h3>
+    <ul>
+      <li>해의 빛(복사)이 피부와 땅을 직접 데우고, 피부의 온열 수용체가 뇌로 따뜻함을 전해요.</li>
+      <li>따뜻한 컵은 전도로 손에 열을 옮기고, 담요와 옷은 몸이 만든 열을 붙잡아 둬요.</li>
+      <li>우리 몸은 음식을 소화하고 일할 때 열을 만들어 약 37℃의 체온을 유지해요.</li>
+    </ul>
+    <h3 id="sec-faq">❓ 아이와 함께 묻는 FAQ</h3>
+    <div class="faq-item">
+      <div class="faq-q">Q. 담요를 두르면 왜 금방 따뜻해지나요?</div>
+      <div class="faq-a">담요가 열을 만드는 것이 아니라, 몸에서 빠져나가는 열을 붙잡아 두기 때문이에요. 그래서 몸이 스스로 만든 열이 담요 안에 머물러 따뜻해져요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 추우면 손이 왜 차가워지나요?</div>
+      <div class="faq-a">시상하부가 피부 가까이의 혈관을 좁혀 몸의 중심부에 열을 지키려 하기 때문이에요. 그래서 손발이 먼저 차가워져요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 햇빛은 왜 따뜻한가요?</div>
+      <div class="faq-a">해에서 오는 복사에너지가 피부와 땅에 닿아 열로 바뀌기 때문이에요. 해는 공기를 거의 데우지 않고 땅과 피부를 직접 데워요.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Q. 너무 뜨거운 음료는 괜찮나요?</div>
+      <div class="faq-a">따뜻한 음료는 몸을 데워 주지만, 김이 나는 아주 뜨거운 음료는 입과 식도를 데일 수 있어요. 조금 식혀서 천천히 마셔요.</div>
+    </div>
+    <a class="deep-link" href="https://lasbook.tistory.com/" target="_blank" rel="noopener">🌏 라스북 대표 티스토리에서 다른 이야기 보기 →</a>
+  </article>
+  <details class="sources" id="sec-sources">
+    <summary>1차 출처 &amp; 이미지 라이선스 보기</summary>
+    <ul>
+      <li><a href="https://www.nobelprize.org/prizes/medicine/2021/summary/" target="_blank" rel="noopener">Nobel Prize — 2021 생리의학상 온도·촉각 수용체(TRPV1)</a></li>
+      <li><a href="https://spaceplace.nasa.gov/sun-heat/en/" target="_blank" rel="noopener">NASA Space Place — Where Does the Sun&#x27;s Energy Come From?</a></li>
+      <li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3848" target="_blank" rel="noopener">질병관리청 국가건강정보포털 — 기후변화에 의한 폭염(체온조절)</a></li>
+      <li><a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin" target="_blank" rel="noopener">OpenStax — Anatomy and Physiology 2e, 5.1 Layers of the Skin</a></li>
+      <li><a href="https://lasbook.co.kr/theme/s007/index/series_k3.php" target="_blank" rel="noopener">라스북 공식 K3 커리큘럼</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Sunlight_through_tree_boughs_dnr.jpg" target="_blank" rel="noopener">Sunlight through tree boughs dnr.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Daisies_and_sun_rise.jpg" target="_blank" rel="noopener">Daisies and sun rise.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Amanhecer_em_Len%C3%A7%C3%B3is.jpg" target="_blank" rel="noopener">Amanhecer em Lençóis.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Beautiful_cup_of_tea_with_flowers_05.jpg" target="_blank" rel="noopener">Beautiful cup of tea with flowers 05.jpg (CC BY-SA 4.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Ben_Garratt_2016_(Unsplash).jpg" target="_blank" rel="noopener">Ben Garratt 2016 (Unsplash).jpg (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Kelly_Sikkema_2016-03-09_(Unsplash).jpg" target="_blank" rel="noopener">Kelly Sikkema 2016-03-09 (Unsplash).jpg (CC0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Cat_(6672150457).jpg" target="_blank" rel="noopener">Cat (6672150457).jpg (CC BY 2.0)</a></li>
+      <li><a href="https://commons.wikimedia.org/wiki/File:Camp_fire.jpg" target="_blank" rel="noopener">Camp fire.jpg (CC BY 2.0)</a></li>
+    </ul>
+  </details>
+  <script>
+    const track = document.getElementById('track');
+    const slides = track.children.length;
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dotsEl = document.getElementById('dots');
+    const counter = document.getElementById('counter');
+    let idx = 0, startX = 0, dx = 0, dragging = false;
+    for (let i = 0; i < slides; i++) {
+      const b = document.createElement('button');
+      b.className = 'dot' + (i === 0 ? ' active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 장');
+      b.onclick = () => go(i);
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      idx = Math.max(0, Math.min(slides - 1, n));
+      track.style.transition = 'transform .32s cubic-bezier(.22,.61,.36,1)';
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      counter.textContent = `${idx + 1} / ${slides}`;
+      prev.disabled = idx === 0;
+      next.disabled = idx === slides - 1;
+      [...dotsEl.children].forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.onclick = () => go(idx - 1);
+    next.onclick = () => go(idx + 1);
+    document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(idx - 1); if (e.key === 'ArrowRight') go(idx + 1); });
+    const viewer = document.getElementById('sec-viewer');
+    let touchStartX = 0, touchStartY = 0, touchDx = 0, touchLocked = null;
+    viewer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDx = 0;
+      touchLocked = null;
+      track.style.transition = 'none';
+    }, { passive: true });
+    viewer.addEventListener('touchmove', e => {
+      if (e.touches.length !== 1) return;
+      const mx = e.touches[0].clientX - touchStartX;
+      const my = e.touches[0].clientY - touchStartY;
+      if (touchLocked === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+        touchLocked = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+      }
+      if (touchLocked === 'x') {
+        e.preventDefault();
+        touchDx = mx;
+        track.style.transform = `translateX(calc(-${idx * 100}% + ${touchDx}px))`;
+      }
+    }, { passive: false });
+    viewer.addEventListener('touchend', () => {
+      if (touchLocked === 'x') {
+        if (touchDx < -42) go(idx + 1);
+        else if (touchDx > 42) go(idx - 1);
+        else go(idx);
+      }
+      touchLocked = null; touchDx = 0;
+    }, { passive: true });
+    viewer.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; startX = e.clientX; dx = 0; track.style.transition = 'none'; });
+    viewer.addEventListener('pointermove', e => { if (!dragging || e.pointerType === 'touch') return; dx = e.clientX - startX; track.style.transform = `translateX(calc(-${idx * 100}% + ${dx}px))`; });
+    const endDrag = (e) => { if (!dragging || (e && e.pointerType === 'touch')) return; dragging = false; if (dx < -48) go(idx + 1); else if (dx > 48) go(idx - 1); else go(idx); };
+    viewer.addEventListener('pointerup', endDrag);
+    viewer.addEventListener('pointercancel', endDrag);
+    // Open <details> automatically when clicking 출처 jump link
+    document.querySelectorAll('a[href="#sec-sources"]').forEach(a => a.addEventListener('click', () => { const d = document.getElementById('sec-sources'); if (d) d.open = true; }));
+    go(0);
+  </script>
+  <script src="/nav.js" defer></script>
+</body>
+</html>

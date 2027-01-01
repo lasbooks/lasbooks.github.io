@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>K3.8.5 왜 사람들에게 향신료가 필요했을까? | 라스북</title>
+  <title>K3.8.5 왜 사람들에게 향신료가 필요했을까요? | 라스북</title>
   <meta name="description" content="후추·계피·정향·육두구·사프란 — 향신료는 맛과 향을 더하고 냄새를 가리며 약으로도 쓰여 부와 권력의 상징이 되었어요. 이스탄불 향신료 시장, 후추 덩굴, 계피, 정향, 사프란 꽃, 육두구, 네덜란드 동인도회사의 배까지. 라스북 인문수학 스토리북" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="라스북 인문수학 스토리북" />
-  <meta property="og:title" content="[K3.8.5] 왜 사람들에게 향신료가 필요했을까?" />
+  <meta property="og:title" content="[K3.8.5] 왜 사람들에게 향신료가 필요했을까요?" />
   <meta property="og:description" content="향신료는 음식을 맛있게 하고 냄새를 가리는 데 쓰여, 먼 나라까지 큰 부를 오가게 했어요!" />
   <meta property="og:image" content="https://lasbooks.github.io/k3/8-5/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
   "@graph": [
     {
       "@type": "Article",
-      "headline": "K3.8.5 왜 사람들에게 향신료가 필요했을까?",
+      "headline": "K3.8.5 왜 사람들에게 향신료가 필요했을까요?",
       "description": "향신료는 음식을 맛있게 하고 냄새를 가리는 데 쓰여, 먼 나라까지 큰 부를 오가게 했어요!",
       "image": "https://lasbooks.github.io/k3/8-5/cover.jpg",
       "datePublished": "2027-01-01",
@@ -78,7 +78,7 @@
 }
   </script>
   <style>
-    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; }
+    :root { --bg:#050b16; --accent:#4fc3f7; --text:#f4faff; --muted:#b8dcf0; color-scheme:dark; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:0 12px 32px; }
     html { scroll-behavior:smooth; }
@@ -92,16 +92,16 @@
     .viewer { width:100%; max-width:440px; aspect-ratio:4/5; position:relative; overflow:hidden; border-radius:20px; background:#091324; box-shadow:0 20px 60px rgba(0,0,0,.55); touch-action:pan-y; }
     .track { display:flex; width:100%; height:100%; transition:transform .32s cubic-bezier(.22,.61,.36,1); }
     .slide { min-width:100%; height:100%; position:relative; display:flex; flex-direction:column; justify-content:space-between; padding:26px 24px 22px; background-size:cover; background-position:center; }
-    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.68) 0%, rgba(6,13,26,.08) 32%, rgba(6,13,26,.18) 54%, rgba(6,13,26,.9) 100%); pointer-events:none; }
+    .slide::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(6,13,26,.72) 0%, rgba(6,13,26,.08) 28%, rgba(6,13,26,.12) 48%, rgba(6,13,26,.88) 85%, rgba(6,13,26,.94) 100%); pointer-events:none; }
     .slide.cover-only::before { background:none; }
     .slide > * { position:relative; z-index:1; }
-    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; }
-    .code { color:var(--accent); }
-    .wm { color:#e2f3ff; opacity:.92; }
+    .head { display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:700; letter-spacing:.08em; text-shadow:0 1px 2px rgba(0,0,0,.62),1px 2px 8px rgba(0,0,0,.78); }
+    .code { color:#8ce0ff; }
+    .wm { color:#eef7ff; opacity:.95; }
     .copy { margin-top:auto; }
-    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; }
-    .sentence em { font-style:normal; color:var(--accent); }
-    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; }
+    .sentence { font-size:clamp(19px,4.9vw,23px); font-weight:700; line-height:1.45; letter-spacing:-.015em; word-break:keep-all; color:#f6fbff; text-shadow:0 1px 2px rgba(0,0,0,.65),2px 3px 10px rgba(0,0,0,.82); }
+    .sentence em { font-style:normal; color:#7dd8ff; font-weight:800; }
+    .foot { margin-top:16px; padding-top:10px; border-top:1px solid rgba(255,255,255,.2); font-size:11px; color:#d0e7f6; display:flex; justify-content:space-between; gap:8px; text-shadow:0 1px 2px rgba(0,0,0,.62),1px 2px 8px rgba(0,0,0,.78); }
     .outro { justify-content:center; align-items:center; text-align:center; gap:14px; }
     .outro::before { background:rgba(8,18,34,.82); backdrop-filter:blur(8px); }
     .bar { width:44px; height:4px; background:var(--accent); border-radius:2px; margin:0 auto; }
@@ -141,7 +141,7 @@
   <div class="viewer" id="sec-viewer">
     <div class="track" id="track">
       <!-- 1. Cover -->
-      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 왜 사람들에게 향신료가 필요했을까?"></section>
+      <section class="slide cover-only" style="background-image:url('./cover.jpg')" aria-label="표지: 왜 사람들에게 향신료가 필요했을까요?"></section>
       <!-- 2. Body 1 -->
       <section class="slide" style="background-image:url('./slides/01_spice_bazaar.jpg')">
         <div class="head"><span class="code">K3.8.5 · 01/07</span><span class="wm">LASBOOK</span></div>
